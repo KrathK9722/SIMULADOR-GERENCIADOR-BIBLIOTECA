@@ -29,7 +29,7 @@ typedef struct {
 
 // Protótipos:
 void mostrarMenu();
-void listagem(int MAX, Biblioteca livro[],int idTotal);
+void listagem(int MAX, Biblioteca livro[MAX],int idTotal);
 
 
 
@@ -57,9 +57,9 @@ void mostrarMenu(){
     printf("1 - Cadastro");
 }
 
-void listagem(int MAX, Biblioteca livro[],int idTotal){
+void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
 
-    if(idTotal=0){
+    if(idTotal==0){
         printf("---Você nâo tem nenhum livro cadastrado---");
         return;
     }
