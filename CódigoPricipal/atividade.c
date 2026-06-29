@@ -36,6 +36,8 @@ void mostrarMenu();
 
 
 int main(){
+    SetConsoleOutputCP(65001);
+
     int MAX, opcao=-1;
 
     printf("Quantos livros existem na biblioteca:");

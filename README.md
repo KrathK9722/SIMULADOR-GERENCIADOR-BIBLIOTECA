@@ -1,4 +1,4 @@
-# AtividadeEmGrupo
+AtividadeEmGrupo
 
 29/06, 30/06, 02/07, 06/07 e 07/07
 
