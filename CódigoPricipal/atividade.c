@@ -40,7 +40,7 @@ int main(){
 
     int MAX, opcao=-1;
 
-    printf("Quantos livros existem na biblioteca:");
+    printf("Quantos lsdddsadaivros existem na biblioteca:");
     scanf("%d",&MAX);
 
     Biblioteca livro[MAX];
