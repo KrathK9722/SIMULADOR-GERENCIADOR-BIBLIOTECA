@@ -38,7 +38,7 @@ void mostrarMenu();
 int main(){
     SetConsoleOutputCP(65001);
 
-    int MAX, opcao=-1;
+    int MAX, opcao=-1, idTotal=0;
 
     printf("Quantos livros existem na biblioteca:");
     scanf("%d",&MAX);
@@ -49,6 +49,14 @@ int main(){
 
     mostrarMenu();
 
+    switch(opcao){
+        case 1:
+            break;
+        case 0:
+            break;
+        default:
+            break;
+    }
 }
 
 
