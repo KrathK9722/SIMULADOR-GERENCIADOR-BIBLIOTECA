@@ -6,7 +6,7 @@ Sistema de gestão de biblioteca
 
 Menu principal
 - Módulo 1: Gestão de livros
-     Cadastros de livros com: Código, Título, Autor, Categoria, Ano, Quantidade total, Quantidade disponível
-          Operações: Cadastro, Listagem, Busca, Alteração e exclusão
+   Cadastros de livros com: Código, Título, Autor, Categoria, Ano, Quantidade total, Quantidade disponível
+   Operações: Cadastro, Listagem, Busca, Alteração e exclusão
 - Módulo 2: Gestão usuário
 - Módulo 3: Gestão de empréstimos
