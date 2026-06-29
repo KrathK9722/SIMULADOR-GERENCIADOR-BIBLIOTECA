@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": true,
-      "cwd": "c:/Users/arthur_kochan/Documents/GitHub/AtividadeEmGrupo",
-      "program": "c:/Users/arthur_kochan/Documents/GitHub/AtividadeEmGrupo/build/Debug/outDebug",
+      "cwd": "c:/Users/arthur_kochan/Documents/GitHub/AtividadeEmGrupo/CodigoPricipal",
+      "program": "c:/Users/arthur_kochan/Documents/GitHub/AtividadeEmGrupo/CodigoPricipal/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [
