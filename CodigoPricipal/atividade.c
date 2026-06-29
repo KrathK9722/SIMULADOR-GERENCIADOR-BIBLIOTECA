@@ -35,7 +35,7 @@ typedef struct {
 // ========================
 void mostrarMenu();
 void esperarEnter();
-
+void listagem(int MAX, Biblioteca livro[MAX],int idTotal);
 
 
 
@@ -113,4 +113,25 @@ void esperarEnter(){
     while (getchar() != '\n'); 
     printf("Digite enter para continuar: ");
     getchar();
+}
+
+void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
+
+    if(idTotal==0){
+        printf("---Você nâo tem nenhum livro cadastrado---");
+        return;
+    }
+
+    printf("-----LISTAGEM DE LIVROS-----");
+
+    for(int i=0;i<idTotal;i++){
+        printf("\n|--código: %d  |",livro[i].codigo);
+        printf("\n|--titulo: %s  |",livro[i].titulo);
+        printf("\n|--autor: %s  |",livro[i].autor);
+        printf("\n|--categoria: %d  ",livro[i].categoria);
+        printf("\n--ano: %d  |",livro[i].ano);
+        printf("\n--quantidade total: %d  |",livro[i].quantidade_disponivel);
+        printf("\n--quantidade diponível: %d  |",livro[i].quantidade_disponivel);
+        printf("\n");
+    }
 }
