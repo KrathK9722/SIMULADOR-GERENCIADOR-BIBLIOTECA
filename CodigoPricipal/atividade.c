@@ -54,6 +54,6 @@ int main(){
 
 // Funções:
 void mostrarMenu(){
-    printf("============== | MENU DE GESTÃO | ==========");
-    printf("1 - Cadastro");
+    printf("\n============== | MENU DE GESTÃO | ==========");
+    printf("\n1 - Cadastro");
 }
