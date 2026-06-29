@@ -29,7 +29,7 @@ typedef struct {
 
 // Protótipos:
 void mostrarMenu();
-void listagem(int MAX, Biblioteca livro,int idTotal);
+void listagem(int MAX, Biblioteca livro[],int idTotal);
 
 
 
@@ -66,7 +66,7 @@ void listagem(int MAX, Biblioteca livro[],int idTotal){
 
     printf("-----LISTAGEM DE LIVROS-----");
 
-    for(int i=0;i<MAX;i++){
+    for(int i=0;i<idTotal;i++){
         printf("\n|--código: %d  |",livro[i].codigo);
         printf("\n|--titulo: %s  |",livro[i].titulo);
         printf("\n|--autor: %s  |",livro[i].autor);
