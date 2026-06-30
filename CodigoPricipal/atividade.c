@@ -36,6 +36,7 @@ typedef struct {
 void mostrarMenu();
 void esperarEnter();
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal);
+void alteracao(int MAX, Biblioteca livro[MAX],int idTotal);
 
 
 
@@ -133,5 +134,32 @@ void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
         printf("\n--quantidade total: %d  |",livro[i].quantidade_disponivel);
         printf("\n--quantidade diponível: %d  |",livro[i].quantidade_disponivel);
         printf("\n");
+    }
+}
+
+void alteracao(int MAX, Biblioteca livro[MAX],int idTotal){
+    int opcao;
+    if(idTotal==0){
+        printf("---Você nâo tem nenhum livro cadastrado---");
+        return;
+    }
+
+    do{
+        printf("======= ALTERAÇÃO DE DADOS =======");
+        printf("\n1 - Código");
+        printf("\n2 - Título");
+        printf("\n3 - Autor");
+        printf("\n4 - Categoria");
+        printf("\n5 - Ano");
+        printf("\n6 - Quantidade Total");
+        printf("\n7 - Quantidade Disponível");
+        printf("\n0 - Retornar ao menu inicial.");
+        printf("\nOpcao:");
+        scanf("%d",&opcao);
+    }while(opcao != 0);
+
+    for(int i=0;i<idTotal;i++){
+        switch (opcao){
+        }
     }
 }
