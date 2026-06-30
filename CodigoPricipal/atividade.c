@@ -23,7 +23,7 @@ typedef struct {
     int codigo;
     char titulo[50];
     char autor[50];
-    int categoria[10];
+    int categoria;
     int ano;
     int quantidade_total;
     int quantidade_disponivel;
@@ -36,6 +36,7 @@ typedef struct {
 void mostrarMenu();
 void esperarEnter();
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal);
+void mostrarLivro(int MAX, Biblioteca livro[MAX],int idTotal);
 
 
 
@@ -58,16 +59,16 @@ int main(){
 
 
     // Menu
-    mostrarMenu();
-
-    do{
+    do{ 
+        mostrarMenu();
+        scanf("%d",&opcao);
         switch(opcao){
             case 1: // Cadastrar livro
                 //SEU CODIGO/FUNÇÃO AQUI
                 esperarEnter();
                 break;
             case 2: // Listagem dos livros
-                //SEU CODIGO/FUNÇÃO AQUI
+                listagem(MAX, livro, idTotal);
                 esperarEnter();
                 break;
             case 3: // Buscar livro
@@ -106,6 +107,7 @@ void mostrarMenu(){
     printf("\n4 - Alterar dados do livro");
     printf("\n5 - Excluir livro");
     printf("\n0 - Sair do sistema");
+    printf("\nDigite a opção: ");
 }
 
 // Função para esperar o enter
@@ -118,20 +120,63 @@ void esperarEnter(){
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
 
     if(idTotal==0){
-        printf("---Você nâo tem nenhum livro cadastrado---");
+        printf("Você nâo tem nenhum livro cadastrado");
         return;
     }
 
-    printf("-----LISTAGEM DE LIVROS-----");
+    printf("======= | LISTAGEM DE LIVROS | ======");
 
     for(int i=0;i<idTotal;i++){
-        printf("\n|--código: %d  |",livro[i].codigo);
-        printf("\n|--titulo: %s  |",livro[i].titulo);
-        printf("\n|--autor: %s  |",livro[i].autor);
-        printf("\n|--categoria: %d  ",livro[i].categoria);
-        printf("\n--ano: %d  |",livro[i].ano);
-        printf("\n--quantidade total: %d  |",livro[i].quantidade_disponivel);
-        printf("\n--quantidade diponível: %d  |",livro[i].quantidade_disponivel);
+        printf("\n|Código: %d  |",livro[i].codigo);
+        printf("\n|Titulo: %s  |",livro[i].titulo);
+        printf("\n|Autor: %s  |",livro[i].autor);
+        printf("\n|Categoria:");
+        printf("\n|Ano do Livro: %d  |",livro[i].ano);
+        printf("\n|Quantidade total: %d  |",livro[i].quantidade_total);
+        printf("\n|Quantidade diponível: %d  |",livro[i].quantidade_disponivel);
+        printf("\n");
+    }
+}
+
+void mostrarLivro(int MAX, Biblioteca livro[MAX],int idTotal){
+    for(int i=0;i<idTotal;i++){
+        printf("\n|Código: %d  |",livro[i].codigo);
+        printf("\n|Titulo: %s  |",livro[i].titulo);
+        printf("\n|Autor: %s  |",livro[i].autor);
+        printf("\n|Categoria: ");
+        if(livro[i].categoria == 0){
+            printf("Romance");
+        }
+        else if(livro[i].categoria == 1){
+            printf("Conto");
+        }
+        else if(livro[i].categoria == 2){
+            printf("Poesia / Poema");
+        }
+        else if(livro[i].categoria == 3){
+            printf("Crônica");
+        }
+        else if(livro[i].categoria == 4){
+            printf("Biografia e Autobiografia");
+        }
+        else if(livro[i].categoria == 5){
+            printf("Memórias e Diários");
+        }
+        else if(livro[i].categoria == 6){
+            printf("Jornalismo Literário ");
+        }
+        else if(livro[i].categoria == 7){
+            printf("Ensaio e Filosofia");
+        }
+        else if(livro[i].categoria == 8){
+            printf("Teatro/Dramaturgia");
+        }
+        else if(livro[i].categoria == 9){
+            printf("História e Divulgação Científica");
+        }
+        printf("\n|Ano do Livro: %d  |",livro[i].ano);
+        printf("\n|Quantidade total: %d  |",livro[i].quantidade_total);
+        printf("\n|Quantidade diponível: %d  |",livro[i].quantidade_disponivel);
         printf("\n");
     }
 }
