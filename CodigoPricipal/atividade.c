@@ -21,8 +21,8 @@ Grupo:
 // =====================
 typedef struct {
     int codigo;
-    char titulo[50];
-    char autor[50];
+    char titulo[80];
+    char autor[80];
     int categoria;
     int ano;
     int quantidadeTotal;
@@ -38,10 +38,8 @@ void esperarEnter();
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal);
 void alteracao(int MAX, Biblioteca livro[MAX],int idTotal);
 void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal);
-void mostrarLivro(int MAX,Biblioteca livro[MAX],int idTotal);
-
-
-
+void mostrarLivro(Biblioteca livro);
+void limpar();
 
 // =============
 //  FUNÇÃO MAIN
@@ -62,26 +60,32 @@ int main(){
 
     // Menu
     do{ 
+        limpar();
         mostrarMenu();
         scanf("%d",&opcao);
         switch(opcao){
             case 1: // Cadastrar livro
+                limpar();
                 //SEU CODIGO/FUNÇÃO AQUI
                 esperarEnter();
                 break;
             case 2: // Listagem dos livros
+                limpar();
                 listagem(MAX, livro, idTotal);
                 esperarEnter();
                 break;
             case 3: // Buscar livro
+                limpar();
                 buscarLivro(MAX, livro, idTotal);
                 esperarEnter();
                 break;
             case 4: // Alterar dados do livro
-                //SEU CODIGO/FUNÇÃO AQUI
+                limpar();
+                alteracao(MAX, livro, idTotal);
                 esperarEnter();
                 break;
             case 5: //Excluir livro
+                limpar();
                 //SEU CODIGO/FUNÇÃO AQUI
                 esperarEnter();
                 break;
@@ -123,18 +127,18 @@ void esperarEnter(){
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
 
     if(idTotal==0){
-        printf("Você nâo tem nenhum livro cadastrado");
+        printf("Você não tem nenhum livro cadastrado");
         return;
     }
 
     printf("======= | LISTAGEM DE LIVROS | ======");
 
     for(int i=0;i<idTotal;i++){
-        mostrarLivro(MAX,livro[i],idTotal))
+        mostrarLivro(livro[i]);
     }
 }
 
-void mostrarLivro(int MAX, Biblioteca livro,int idTotal){
+void mostrarLivro(Biblioteca livro){
         printf("\n|Código: %d  ",livro.codigo);
         printf("\n|Titulo: %s  ",livro.titulo);
         printf("\n|Autor: %s  ",livro.autor);
@@ -170,26 +174,36 @@ void mostrarLivro(int MAX, Biblioteca livro,int idTotal){
             printf("História e Divulgação Científica");
         }
         printf("\n|Ano do Livro: %d  ",livro.ano);
-        printf("\n|Quantidade total: %d  ",livro.quantidade_total);
-        printf("\n|Quantidade diponível: %d  ",livro.quantidade_disponivel);
+        printf("\n|Quantidade total: %d  ",livro.quantidadeTotal);
+        printf("\n|Quantidade diponível: %d  ",livro.quantidadeDisponivel);
 }
 
 // Função para buscar livro:
 void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
-  char busca[50];
+  char busca[80];
   int opcao;
-  
-  printf("Quer buscar o livro de qual maneira?");
-  printf("1 - Buscar por título");
-  printf("2 - Buscar pelo código");
-  scanf("%d",&opcao);
+
+  if(idTotal==0){
+        printf("Você não tem nenhum livro cadastrado");
+        return;
+  }
+  do{
+    printf("\nQuer buscar o livro de qual maneira?");
+    printf("\n1 - Buscar por título");
+    printf("\n2 - Buscar pelo código");
+    scanf("%d",&opcao);
+  }while(!opcao >= 1 || !opcao <=2);
   
   if(opcao == 1){
     printf("\nDigite o titulo do livro que quer buscar: ");
     do{
-      fgets(busca,50,stdin);
-      busca[strcspn(busca, "\n")] = '\0';
-    }
+      if(fgets(busca,50,stdin) != NULL){
+        busca[strcspn(busca, "\n")] = '\0';
+      }
+      if(strlen(busca) == 0){
+        printf("O Título não pode ser vazio.");
+      }
+    }while(strlen(busca) == 0);
   
     for(int i=0;i<idTotal;i++){
       if(strcmp(livro[i].titulo, busca)==0){
@@ -222,7 +236,7 @@ void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
 void alteracao(int MAX, Biblioteca livro[MAX],int idTotal){
     int opcao;
     if(idTotal==0){
-        printf("Você nâo tem nenhum livro cadastrado");
+        printf("Você não tem nenhum livro cadastrado");
         return;
     }
 
@@ -241,4 +255,28 @@ void alteracao(int MAX, Biblioteca livro[MAX],int idTotal){
         switch (opcao){
         }
     }while(opcao != 0);
+    printf("Retornando ao menu inicial.");
 }
+
+void limpar(){
+    system("clear");
+    system("cls");
+}
+
+// =========================
+//  FUNÇÕES ALTERAÇÃO LIVRO
+// =========================
+
+//Alterar código
+
+//Alterar título
+
+//Alterar autor
+
+//Alterar categoria
+
+//Alterar Ano
+
+//Alterar Quantidade total
+
+//Alterar Quantidade disponivel
