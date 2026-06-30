@@ -181,6 +181,7 @@ void mostrarLivro(Biblioteca livro){
 void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
   char busca[80];
   int opcao;
+  int buscar;
 
   if(idTotal==0){
         printf("Você não tem nenhum livro cadastrado");
@@ -191,7 +192,7 @@ void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
     printf("\n1 - Buscar por título");
     printf("\n2 - Buscar pelo código");
     scanf("%d",&opcao);
-  }while(!opcao >= 1 || !opcao <=2);
+  }while(opcao < 1 || opcao >2);
   
   if(opcao == 1){
     // BUSCA POR TÍTULO
@@ -218,10 +219,10 @@ void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
   // BUSCA POR ID
   else if(opcao == 2){
     printf("Digite o ID do livro que você quer buscar: ");
-    scanf("%d", busca);
+    scanf("%d", &buscar);
 
     for(int i=0; i < idTotal; i++){
-        if(livro[i].codigo==busca){
+        if(livro[i].codigo==buscar){
           printf("\n===== LIVRO ENCONTRADO =====");
           mostrarLivro(livro[i]);
         }
