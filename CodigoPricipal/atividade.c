@@ -125,7 +125,6 @@ void esperarEnter(){
 
 //função para listar livros
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
-
     if(idTotal==0){
         printf("Você não tem nenhum livro cadastrado");
         return;
@@ -195,6 +194,7 @@ void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
   }while(!opcao >= 1 || !opcao <=2);
   
   if(opcao == 1){
+    // BUSCA POR TÍTULO
     printf("\nDigite o titulo do livro que quer buscar: ");
     do{
       if(fgets(busca,50,stdin) != NULL){
@@ -208,27 +208,27 @@ void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
     for(int i=0;i<idTotal;i++){
       if(strcmp(livro[i].titulo, busca)==0){
         printf("\n===== LIVRO ENCONTRADO =====");
-        printf("\n|Código: %d  |",livro[i].codigo);
-        printf("\n|Titulo: %s  |",livro[i].titulo);
-        printf("\n|Autor: %s  |",livro[i].autor);
-        printf("\n|Categoria: %d  ",livro[i].categoria);
-        printf("\n|Ano: %d  |",livro[i].ano);
-        printf("\n|Quantidade total: %d  |",livro[i].quantidadeTotal);
-        printf("\n|Quantidade diponível: %d  |",livro[i].quantidadeDisponivel);
-        printf("\n");
-
+        mostrarLivro(MAX, livro[i], idTotal);
       }
       else{
         printf("\nLIVRO NÃO ENCONTRADO");
       }
     }
   }
+  // BUSCA POR ID
   else if(opcao == 2){
-  //BUSCAR LIVRO POR ID
-  printf("Ainda não implementado");
-  }
-  else{
-    printf("Opção inválida, retornando ao menu.");
+    printf("Digite o ID do livro que você quer buscar: ");
+    scanf("%d", busca);
+
+    for(i=0; i < idTotal; i++){
+        if(livro[i].codigo==buscar){
+          printf("\n===== LIVRO ENCONTRADO =====");
+          mostrarLivro(MAX, livro[i], idTotal);
+        }
+        else{
+          printf("Opção inválida, retornando ao menu.");
+        }
+    }
   }
 }
 
