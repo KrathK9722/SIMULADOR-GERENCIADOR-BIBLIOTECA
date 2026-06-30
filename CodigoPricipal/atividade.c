@@ -36,7 +36,7 @@ typedef struct {
 void mostrarMenu();
 void esperarEnter();
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal);
-
+Biblioteca buscarLivro(int MAX, Biblioteca livro[MAX],int idTotal);
 
 
 
@@ -71,8 +71,9 @@ int main(){
                 esperarEnter();
                 break;
             case 3: // Buscar livro
-                //SEU CODIGO/FUNÇÃO AQUI
+                buscarLivro(MAX, livro, idTotal);
                 esperarEnter();
+                //SEU CODIGO/FUNÇÃO AQUI
                 break;
             case 4: // Alterar dados do livro
                 //SEU CODIGO/FUNÇÃO AQUI
@@ -134,4 +135,23 @@ void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
         printf("\n--quantidade diponível: %d  |",livro[i].quantidade_disponivel);
         printf("\n");
     }
+}
+
+
+Biblioteca buscarLivro(int MAX, Biblioteca livro[MAX],int idTotal)
+{
+    int i;
+    int buscar;
+    int encontrado = 0; 
+
+    printf("Digite o ID do livro que queira buscar: ");
+    scanf("%s", buscar);
+
+    for(i=0; i < idTotal; i++){
+        if(livro[i].codigo==buscar){
+        printf("-- Livro encontrado! --")
+        mostrarLivro();
+        return livro[i];
+    }}
+    return NULL;
 }
