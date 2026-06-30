@@ -23,10 +23,10 @@ typedef struct {
     int codigo;
     char titulo[50];
     char autor[50];
-    int categoria[10];
+    int categoria;
     int ano;
-    int quantidade_total;
-    int quantidade_disponivel;
+    int quantidadeTotal;
+    int quantidadeDisponivel;
 }Biblioteca;
 
 
@@ -36,7 +36,10 @@ typedef struct {
 void mostrarMenu();
 void esperarEnter();
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal);
-Biblioteca buscarLivro(int MAX, Biblioteca livro[MAX],int idTotal);
+void alteracao(int MAX, Biblioteca livro[MAX],int idTotal);
+void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal);
+void mostrarLivro(int MAX,Biblioteca livro[MAX],int idTotal);
+
 
 
 
@@ -58,25 +61,24 @@ int main(){
 
 
     // Menu
-    mostrarMenu();
-
-    do{
+    do{ 
+        mostrarMenu();
+        scanf("%d",&opcao);
         switch(opcao){
             case 1: // Cadastrar livro
                 //SEU CODIGO/FUNÇÃO AQUI
                 esperarEnter();
                 break;
             case 2: // Listagem dos livros
-                //SEU CODIGO/FUNÇÃO AQUI
+                listagem(MAX, livro, idTotal);
                 esperarEnter();
                 break;
             case 3: // Buscar livro
                 buscarLivro(MAX, livro, idTotal);
                 esperarEnter();
-                //SEU CODIGO/FUNÇÃO AQUI
                 break;
             case 4: // Alterar dados do livro
-                //SEU CODIGO/FUNÇÃO AQUI
+                alteracao(MAX, livro, idTotal)
                 esperarEnter();
                 break;
             case 5: //Excluir livro
@@ -107,51 +109,141 @@ void mostrarMenu(){
     printf("\n4 - Alterar dados do livro");
     printf("\n5 - Excluir livro");
     printf("\n0 - Sair do sistema");
+    printf("\nDigite a opção: ");
 }
 
 // Função para esperar o enter
 void esperarEnter(){
     while (getchar() != '\n'); 
-    printf("Digite enter para continuar: ");
+    printf("\nDigite enter para continuar: ");
     getchar();
 }
 
+//função para listar livros
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
-
     if(idTotal==0){
-        printf("---Você nâo tem nenhum livro cadastrado---");
+        printf("Você nâo tem nenhum livro cadastrado");
         return;
     }
 
-    printf("-----LISTAGEM DE LIVROS-----");
+    printf("======= | LISTAGEM DE LIVROS | ======");
 
     for(int i=0;i<idTotal;i++){
-        printf("\n|--código: %d  |",livro[i].codigo);
-        printf("\n|--titulo: %s  |",livro[i].titulo);
-        printf("\n|--autor: %s  |",livro[i].autor);
-        printf("\n|--categoria: %d  ",livro[i].categoria);
-        printf("\n--ano: %d  |",livro[i].ano);
-        printf("\n--quantidade total: %d  |",livro[i].quantidade_disponivel);
-        printf("\n--quantidade diponível: %d  |",livro[i].quantidade_disponivel);
-        printf("\n");
+        mostrarLivro(MAX,livro[i],idTotal))
     }
 }
 
+void mostrarLivro(int MAX, Biblioteca livro,int idTotal){
+        printf("\n|Código: %d  ",livro.codigo);
+        printf("\n|Titulo: %s  ",livro.titulo);
+        printf("\n|Autor: %s  ",livro.autor);
+        printf("\n|Categoria: ");
+        if(livro.categoria == 0){
+            printf("Romance");
+        }
+        else if(livro.categoria == 1){
+            printf("Conto");
+        }
+        else if(livro.categoria == 2){
+            printf("Poesia / Poema");
+        }
+        else if(livro.categoria == 3){
+            printf("Crônica");
+        }
+        else if(livro.categoria == 4){
+            printf("Biografia e Autobiografia");
+        }
+        else if(livro.categoria == 5){
+            printf("Memórias e Diários");
+        }
+        else if(livro.categoria == 6){
+            printf("Jornalismo Literário ");
+        }
+        else if(livro.categoria == 7){
+            printf("Ensaio e Filosofia");
+        }
+        else if(livro.categoria == 8){
+            printf("Teatro/Dramaturgia");
+        }
+        else if(livro.categoria == 9){
+            printf("História e Divulgação Científica");
+        }
+        printf("\n|Ano do Livro: %d  ",livro.ano);
+        printf("\n|Quantidade total: %d  ",livro.quantidade_total);
+        printf("\n|Quantidade diponível: %d  ",livro.quantidade_disponivel);
+}
 
-Biblioteca buscarLivro(int MAX, Biblioteca livro[MAX],int idTotal)
-{
-    int i;
-    int buscar;
-    int encontrado = 0; 
-
-    printf("Digite o ID do livro que queira buscar: ");
-    scanf("%s", buscar);
+// Função para buscar livro:
+void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
+  char busca[50];
+  int opcao, busca;
+  
+  if(idTotal==0){
+        printf("Você nâo tem nenhum livro cadastrado");
+        return;
+  }
+  
+  printf("Quer buscar o livro de qual maneira?");
+  printf("1 - Buscar por título");
+  printf("2 - Buscar pelo código");
+  scanf("%d",&opcao);
+  
+  if(opcao == 1){
+    // BUSCA POR TÍTULO
+    printf("\nDigite o titulo do livro que quer buscar: ");
+    do{
+      fgets(busca,50,stdin);
+      busca[strcspn(busca, "\n")] = '\0';
+    }
+  
+    for(int i=0;i<idTotal;i++){
+      if(strcmp(livro[i].titulo, busca)==0){
+        printf("\n===== LIVRO ENCONTRADO =====");
+        mostrarLivro(MAX, livro[i], idTotal);
+      }
+      else{
+        printf("\nLIVRO NÃO ENCONTRADO");
+      }
+    }
+  }
+  // BUSCA POR ID
+  else if(opcao == 2){
+    printf("Digite o ID do livro que você quer buscar: ");
+    scanf("%d", busca);
 
     for(i=0; i < idTotal; i++){
         if(livro[i].codigo==buscar){
-        printf("-- Livro encontrado! --")
-        mostrarLivro();
-        return livro[i];
-    }}
-    return NULL;
+          printf("\n===== LIVRO ENCONTRADO =====");
+          mostrarLivro(MAX, livro[i], idTotal);
+        }
+        else{
+          printf("Opção inválida, retornando ao menu.");
+        }
+    }
+  }
+}
+
+// Função para alterar os dados do livro:
+void alteracao(int MAX, Biblioteca livro[MAX],int idTotal){
+    int opcao;
+    if(idTotal==0){
+        printf("Você nâo tem nenhum livro cadastrado");
+        return;
+    }
+
+    do{
+        printf("======= ALTERAÇÃO DE DADOS =======");
+        printf("\n1 - Código");
+        printf("\n2 - Título");
+        printf("\n3 - Autor");
+        printf("\n4 - Categoria");
+        printf("\n5 - Ano");
+        printf("\n6 - Quantidade Total");
+        printf("\n7 - Quantidade Disponível");
+        printf("\n0 - Retornar ao menu inicial.");
+        printf("\nOpcao:");
+        scanf("%d",&opcao);
+        switch (opcao){
+        }
+    }while(opcao != 0);
 }
