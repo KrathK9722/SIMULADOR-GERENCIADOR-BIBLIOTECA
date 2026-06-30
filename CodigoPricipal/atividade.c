@@ -25,8 +25,8 @@ typedef struct {
     char autor[50];
     int categoria[10];
     int ano;
-    int quantidade_total;
-    int quantidade_disponivel;
+    int quantidadeTotal;
+    int quantidadeDisponivel;
 }Biblioteca;
 
 
@@ -115,6 +115,7 @@ void esperarEnter(){
     getchar();
 }
 
+//função para listar livros
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
 
     if(idTotal==0){
@@ -130,8 +131,37 @@ void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
         printf("\n|--autor: %s  |",livro[i].autor);
         printf("\n|--categoria: %d  ",livro[i].categoria);
         printf("\n--ano: %d  |",livro[i].ano);
-        printf("\n--quantidade total: %d  |",livro[i].quantidade_disponivel);
-        printf("\n--quantidade diponível: %d  |",livro[i].quantidade_disponivel);
+        printf("\n--quantidade total: %d  |",livro[i].quantidadeTotal);
+        printf("\n--quantidade diponível: %d  |",livro[i].quantidadeDisponivel);
         printf("\n");
     }
+}
+
+void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
+    
+    char busca[50];
+    printf("\n--título que quer buscar: ");
+    fgets(busca,50,stdin);
+    busca[strcspn(busca, "\n")] = '\0';
+
+    for(int i=0;i<idTotal;i++){
+        if(strcmp(livro[i].titulo, busca)==0){
+            printf("\n--LIVRO ENCONTRADO--");
+
+        printf("\n|--código: %d  |",livro[i].codigo);
+        printf("\n|--titulo: %s  |",livro[i].titulo);
+        printf("\n|--autor: %s  |",livro[i].autor);
+        printf("\n|--categoria: %d  ",livro[i].categoria);
+        printf("\n--ano: %d  |",livro[i].ano);
+        printf("\n--quantidade total: %d  |",livro[i].quantidadeTotal);
+        printf("\n--quantidade diponível: %d  |",livro[i].quantidadeDisponivel);
+        printf("\n");
+
+        }
+        else{
+            printf("\n--LIVRO NÃO ENCONTRADO--");
+        }
+    }
+
+
 }
