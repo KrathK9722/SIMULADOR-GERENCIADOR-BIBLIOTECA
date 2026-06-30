@@ -36,6 +36,7 @@ typedef struct {
 void mostrarMenu();
 void esperarEnter();
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal);
+void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal);
 
 
 
