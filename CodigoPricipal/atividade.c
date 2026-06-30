@@ -25,8 +25,8 @@ typedef struct {
     char autor[50];
     int categoria;
     int ano;
-    int quantidade_total;
-    int quantidade_disponivel;
+    int quantidadeTotal;
+    int quantidadeDisponivel;
 }Biblioteca;
 
 
@@ -36,7 +36,8 @@ typedef struct {
 void mostrarMenu();
 void esperarEnter();
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal);
-void mostrarLivro(int MAX, Biblioteca livro[MAX],int idTotal);
+void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal);
+void mostrarLivro(int MAX,Biblioteca livro[MAX],int idTotal);
 
 
 
@@ -117,6 +118,7 @@ void esperarEnter(){
     getchar();
 }
 
+//função para listar livros
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
 
     if(idTotal==0){
@@ -127,56 +129,76 @@ void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
     printf("======= | LISTAGEM DE LIVROS | ======");
 
     for(int i=0;i<idTotal;i++){
-        printf("\n|Código: %d  |",livro[i].codigo);
-        printf("\n|Titulo: %s  |",livro[i].titulo);
-        printf("\n|Autor: %s  |",livro[i].autor);
-        printf("\n|Categoria:");
-        printf("\n|Ano do Livro: %d  |",livro[i].ano);
-        printf("\n|Quantidade total: %d  |",livro[i].quantidade_total);
-        printf("\n|Quantidade diponível: %d  |",livro[i].quantidade_disponivel);
-        printf("\n");
+        mostrarLivro(MAX,livro[i],idTotal))
     }
 }
 
-void mostrarLivro(int MAX, Biblioteca livro[MAX],int idTotal){
-    for(int i=0;i<idTotal;i++){
-        printf("\n|Código: %d  |",livro[i].codigo);
-        printf("\n|Titulo: %s  |",livro[i].titulo);
-        printf("\n|Autor: %s  |",livro[i].autor);
+void mostrarLivro(int MAX, Biblioteca livro,int idTotal){
+        printf("\n|Código: %d  |",livro.codigo);
+        printf("\n|Titulo: %s  |",livro.titulo);
+        printf("\n|Autor: %s  |",livro.autor);
         printf("\n|Categoria: ");
         if(livro[i].categoria == 0){
             printf("Romance");
         }
-        else if(livro[i].categoria == 1){
+        else if(livro.categoria == 1){
             printf("Conto");
         }
-        else if(livro[i].categoria == 2){
+        else if(livro.categoria == 2){
             printf("Poesia / Poema");
         }
-        else if(livro[i].categoria == 3){
+        else if(livro.categoria == 3){
             printf("Crônica");
         }
-        else if(livro[i].categoria == 4){
+        else if(livro.categoria == 4){
             printf("Biografia e Autobiografia");
         }
-        else if(livro[i].categoria == 5){
+        else if(livro.categoria == 5){
             printf("Memórias e Diários");
         }
-        else if(livro[i].categoria == 6){
+        else if(livro.categoria == 6){
             printf("Jornalismo Literário ");
         }
-        else if(livro[i].categoria == 7){
+        else if(livro.categoria == 7){
             printf("Ensaio e Filosofia");
         }
-        else if(livro[i].categoria == 8){
+        else if(livro.categoria == 8){
             printf("Teatro/Dramaturgia");
         }
-        else if(livro[i].categoria == 9){
+        else if(livro.categoria == 9){
             printf("História e Divulgação Científica");
         }
-        printf("\n|Ano do Livro: %d  |",livro[i].ano);
-        printf("\n|Quantidade total: %d  |",livro[i].quantidade_total);
-        printf("\n|Quantidade diponível: %d  |",livro[i].quantidade_disponivel);
+        printf("\n|Ano do Livro: %d  |",livro.ano);
+        printf("\n|Quantidade total: %d  |",livro.quantidade_total);
+        printf("\n|Quantidade diponível: %d  |",livro.quantidade_disponivel);
         printf("\n");
+}
+
+void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
+    
+    char busca[50];
+    printf("\n--título que quer buscar: ");
+    fgets(busca,50,stdin);
+    busca[strcspn(busca, "\n")] = '\0';
+
+    for(int i=0;i<idTotal;i++){
+        if(strcmp(livro[i].titulo, busca)==0){
+            printf("\n--LIVRO ENCONTRADO--");
+
+        printf("\n|--código: %d  |",livro[i].codigo);
+        printf("\n|--titulo: %s  |",livro[i].titulo);
+        printf("\n|--autor: %s  |",livro[i].autor);
+        printf("\n|--categoria: %d  ",livro[i].categoria);
+        printf("\n--ano: %d  |",livro[i].ano);
+        printf("\n--quantidade total: %d  |",livro[i].quantidadeTotal);
+        printf("\n--quantidade diponível: %d  |",livro[i].quantidadeDisponivel);
+        printf("\n");
+
+        }
+        else{
+            printf("\n--LIVRO NÃO ENCONTRADO--");
+        }
     }
+
+
 }
