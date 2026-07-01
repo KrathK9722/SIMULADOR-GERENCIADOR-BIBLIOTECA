@@ -267,7 +267,7 @@ void limpar(){
 //  FUNÇÕES ALTERAÇÃO LIVRO
 // =========================
 
-//Alterar código
+//Alterar código-
 
 //Alterar título
 
@@ -275,8 +275,51 @@ void limpar(){
 
 //Alterar categoria
 
-//Alterar Ano
+    void AlterarCategoria(int MAX, Biblioteca *livro[MAX],int idTotal){
+        int codigo;
+        int encontrado = 0;
+        int valor;
 
-//Alterar Quantidade total
+        printf("Digite o ID do livro que você deseja alterar a categoria: ");
+        scanf("%d",&codigo);
 
-//Alterar Quantidade disponivel
+        for (int i=0;i < idTotal;i++){
+            if (livro[i]->codigo == codigo){
+                encontrado = 1;
+
+                printf("\n===== CATEGORIAS =====");
+                printf("\n1 - Romance");
+                printf("\n2 - Conto");
+                printf("\n3 - Poesia / Poema");
+                printf("\n4 - Crônica");
+                printf("\n5 - Biografia e Autobiografia");
+                printf("\n6 - Memórias e Diários");
+                printf("\n7 - Jornalismo Literário");
+                printf("\n8 - Ensaio e Filosofia");
+                printf("\n9 - Teatro/Dramaturgia");
+                printf("\n10 - História e Divulgação Científica");
+
+                do{
+                    printf("\n\nDigite o número que será a nova categoria do livro: ");
+                    scanf("%d",&valor);
+                    livro[codigo]->categoria=valor-1;
+
+                    if (valor < 1 || valor > 10){
+                        printf("Categoria inválida!");
+                    }
+                }while (valor < 1 || valor > 10);
+
+                livro[i]->categoria = valor;
+
+                printf("Categoria alterada com sucesso.");  
+            }
+        }
+        if (!encontrado){
+            printf("\nLivro não encontrado.\n");
+        }
+    }
+//Alterar Ano-
+
+//Alterar Quantidade total-
+
+//Alterar Quantidade disponivel-
