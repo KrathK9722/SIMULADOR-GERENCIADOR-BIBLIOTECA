@@ -271,7 +271,53 @@ void limpar(){
 
 //Alterar título
 
+void AlterarTitulo(int MAX, Biblioteca *livro[MAX],int idTotal){
+        int codigo;
+        int encontrado = 0;
+        
+        printf("Digite o ID do livro que você deseja alterar o autor: ");
+        scanf("%d",&codigo);
+
+        for (int i=0;i < idTotal;i++){
+            if (livro[i]->codigo == codigo){
+                encontrado = 1;
+
+            printf("Digite o NOVO título do livro: ");
+            fgets(livro[codigo]->titulo, 80 ,stdin);
+
+            // VALIDAÇÃO DE STRING 
+
+            }
+    }
+    if(!encontrado){
+        printf("\nLivro não encontrado.\n");
+    }
+    }
+
 //Alterar autor
+
+    void AlterarAutor(int MAX, Biblioteca *livro[MAX],int idTotal){
+        int codigo;
+        int encontrado = 0;
+        
+        printf("Digite o ID do livro que você deseja alterar o autor: ");
+        scanf("%d",&codigo);
+
+        for (int i=0;i < idTotal;i++){
+            if (livro[i]->codigo == codigo){
+                encontrado = 1;
+
+            printf("Digite o NOVO nome do autor do livro: ");
+            fgets(livro[codigo]->autor, 80 ,stdin);
+
+            // VALIDAÇÃO DE STRING 
+
+            }
+    }
+    if(!encontrado){
+        printf("\nLivro não encontrado.\n");
+    }
+    }
 
 //Alterar categoria
 
