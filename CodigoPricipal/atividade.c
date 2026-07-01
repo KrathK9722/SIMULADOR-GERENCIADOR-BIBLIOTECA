@@ -276,6 +276,32 @@ void limpar(){
 //Alterar categoria
 
 //Alterar Ano
+void alterarAno(int MAX, Biblioteca *livro[MAX],int idTotal)
+{
+    int codigo; 
+    int valor_digitado;
+
+    printf("\n==== Alterar ano do livro====");
+    printf("Digite o codigo do livro que queira alterar: ");
+    scanf("%d",  &codigo);
+
+    for (int i=0; i < idTotal; i++){
+        if (codigo == livro[i]->codigo){
+            printf("\n-- Livro encontrado! --\n");
+            break;
+        }
+        else if(i == idTotal) {
+            printf("-- Código do livro não encontrado! --");
+            return;
+        }
+    }
+
+    printf("\nAno atual cadastrado do livro: %d", livro[codigo]->ano);
+    printf("Digite o novo ano do livro: ");
+    scanf("%d", &valor_digitado);
+
+    printf("\n-- Ano do livro alterado com sucesso! --\n");
+}
 
 //Alterar Quantidade total
 
