@@ -21,8 +21,8 @@ Grupo:
 // =====================
 typedef struct {
     int codigo;
-    char titulo[80];
-    char autor[80];
+    char titulo[81];
+    char autor[81];
     int categoria;
     int ano;
     int quantidadeTotal;
@@ -40,6 +40,7 @@ void alteracao(int MAX, Biblioteca livro[MAX],int idTotal);
 void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal);
 void mostrarLivro(Biblioteca livro);
 void limpar();
+void cadastro(int MAX, Biblioteca *livro[MAX], int *idTotal, int *idUltimo);
 
 // =============
 //  FUNÇÃO MAIN
@@ -49,13 +50,13 @@ int main(){
     SetConsoleOutputCP(65001);
     
     // Variáveis
-    int MAX, opcao=-1, idTotal=0;
+    int MAX, opcao=-1, idTotal=0, idUltimo=0;
 
     // Inicializando struct biblioteca
-    printf("Quantos livros existem na biblioteca:");
+    printf("\nQuantos livros existem na biblioteca:");
     scanf("%d",&MAX);
     Biblioteca livro[MAX];
-    printf("Sua biblioteca tem espaço para %d livros.",MAX);
+    printf("\nSua biblioteca tem espaço para %d livros.",MAX);
 
 
     // Menu
@@ -66,7 +67,7 @@ int main(){
         switch(opcao){
             case 1: // Cadastrar livro
                 limpar();
-                //SEU CODIGO/FUNÇÃO AQUI
+                cadastro(MAX, livro, &idTotal, &idUltimo);
                 esperarEnter();
                 break;
             case 2: // Listagem dos livros
@@ -95,7 +96,7 @@ int main(){
                 break;
         }
     }while(opcao != 0);
-    printf("Saindo do sistema...");
+    printf("\nSaindo do sistema...");
     esperarEnter();
 }
 
@@ -123,6 +124,124 @@ void esperarEnter(){
     getchar();
 }
 
+// Cadastro do livro
+void cadastro(int MAX, Biblioteca *livro[MAX], int *idTotal, int *idUltimo){
+    char texto[200];
+    int valor;
+
+    // Criar novo ID
+    idUltimo++;
+
+    // Verificar número de livros
+    if(*idTotal<MAX){
+        *idTotal ++;
+    }
+
+    else{
+        printf("Número máximo de livros diferentes alcançado, exclua um livro para adicionar um novo.");
+    }
+
+    // Cadastro de livro
+    printf("\n===== | CADASTRO DE LIVRO | =====");
+    printf("\n|Código do novo livro: %d",*idUltimo);
+
+    // Cadastrar Título
+    do{
+        do{
+            printf("\n|Digite o título do livro (MAX 80 CARACTERES): ");
+            if(fgets(texto,200,stdin) != NULL){
+                texto[strcspn(texto, "\n")] = '\0';
+            }
+            if(strlen(texto) == 0){
+                printf("|O Título não pode ser vazio.");
+            }
+        }while(strlen(texto) == 0);
+        if (strlen(texto) < 81){
+            *livro[*idUltimo]->titulo = texto;
+        }
+        else{
+            printf("|Número de caracteres excedeu o número requisitado");
+        }
+    }while(texto>=81);
+
+    // Cadastrar Autor
+    do{
+        do{
+            printf("\n|Digite o Autor do livro(MAX 80 CARACTERES: ");
+            if(fgets(texto,200,stdin) != NULL){
+                texto[strcspn(texto, "\n")] = '\0';
+            }
+            if(strlen(texto) == 0){
+                printf("|O Título não pode ser vazio.");
+            }
+        }while(strlen(texto) == 0);
+        if (strlen(texto) < 81){
+            *livro[*idUltimo]->autor = texto;
+        }
+        else{
+            printf("|Número de caracteres excedeu o número requisitado");
+        }
+    }while(texto>=81);
+
+    // Cadastrar Ano
+    do{
+        printf("|Digite o Ano de publicação do livro: ");
+        scanf("%d",&valor);
+        if(valor <= 0){
+            printf("|Valor inválido digite um valor acima de 0.");
+        }
+    }while(valor <= 0);
+
+    // Cadastrar categoria
+    do{
+        printf("|Qual a categoria do livro: ");
+        printf("\n|1 - Romance");
+        printf("\n|2 - Conto");
+        printf("\n|3 - Poesia / Poema");
+        printf("\n|4 - Crônica");
+        printf("\n|5 - Biografia e Autobiografia");
+        printf("\n|6 - Memórias e Diários");
+        printf("\n|7 - Jornalismo Literário");
+        printf("\n|8 - Ensaio e Filosofia");
+        printf("\n|9 - Teatro/Dramaturgia");
+        printf("\n|10 - História e Divulgação Científica");
+        printf("\n|Digite a opção: ");
+        scanf("%d",&valor);
+        if(valor >= 1 || valor <= 10){
+            livro[*idUltimo]->categoria = valor-1;
+        } 
+        else{
+            printf("|Opção inválida.");
+        } 
+    }while(valor < 1 || valor > 10);
+
+    // Cadastrar Quantidade total
+    do{
+        printf("|Digite a quantidade total de livros na biblioteca");
+        scanf("%d",&valor);
+        if(valor >0){
+            livro[*idUltimo]->quantidadeTotal = valor;
+        }
+        else{
+            printf("|Valor inválido, deve ser maior que 0.");
+        }
+    }while(valor < 0);
+
+    // Cadastrar Quantidade disponivel
+    do{
+        printf("|Digite a quantidade disponivel desses livros na biblioteca");
+        scanf("%d",&valor);
+        if(valor >0 & valor < livro[*idUltimo]->quantidadeTotal){
+            livro[*idUltimo]->quantidadeTotal = valor;
+        }
+        else{
+            printf("|Valor inválido, deve ser maior que 0 e menor que a quantidade total.");
+        }
+    }while(valor < 0);
+
+    printf("Cadastro feito com sucesso!");
+}
+
 //função para listar livros
 void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
     if(idTotal==0){
@@ -137,6 +256,7 @@ void listagem(int MAX, Biblioteca livro[MAX],int idTotal){
     }
 }
 
+//Função visual para mostrar todo o livro:
 void mostrarLivro(Biblioteca livro){
         printf("\n|Código: %d  ",livro.codigo);
         printf("\n|Titulo: %s  ",livro.titulo);
@@ -179,7 +299,7 @@ void mostrarLivro(Biblioteca livro){
 
 // Função para buscar livro:
 void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
-  char busca[80];
+  char busca[81];
   int opcao;
   int buscar;
 
@@ -198,7 +318,7 @@ void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
     // BUSCA POR TÍTULO
     printf("\nDigite o titulo do livro que quer buscar: ");
     do{
-      if(fgets(busca,50,stdin) != NULL){
+      if(fgets(busca,81,stdin) != NULL){
         busca[strcspn(busca, "\n")] = '\0';
       }
       if(strlen(busca) == 0){
