@@ -14,6 +14,9 @@ Grupo:
 // ============================
 #include <stdio.h>
 #include <windows.h>
+#include <string.h>
+#define MAX1 =50
+
 
 
 // =====================
@@ -28,6 +31,13 @@ typedef struct {
     int quantidadeTotal;
     int quantidadeDisponivel;
 }Biblioteca;
+
+// ====================================
+//  PROTÓTIPOS DAS FUNÇÕES DE CADASTRO
+// ====================================
+
+int cadastroDeusuarios(int total, usuario pessoa[]);
+
 
 
 // ========================
@@ -56,6 +66,7 @@ int main(){
     printf("\nQuantos livros existem na biblioteca:");
     scanf("%d",&MAX);
     Biblioteca livro[MAX];
+    usuario pessoa [MAX1];
     printf("\nSua biblioteca tem espaço para %d livros.",MAX);
 
 
@@ -593,3 +604,88 @@ void alterarQuantidadeDisponivel(int MAX, int idTotal,Biblioteca livro[MAX]){
         
     }
 }
+
+// INICIO DO MODULO 2//======================================================================================
+
+
+
+typedef struct{
+    int codigo;
+    char nome[50];
+    int telefone;
+    char email[80];
+}usuario;
+
+int cadastroDeusuarios(int total, usuario pessoa[]){
+
+    int i=total;
+
+    if(total>=MAX1){
+        printf("número máximo de usuarios cadastrados!!");
+        return total;
+    }
+
+    int repetido;
+    
+
+    do{
+        repetido=0;
+
+        printf("digite o id do usuário: ");
+        scanf("%d", & pessoa[i].codigo);
+
+        if(pessoa[i].codigo<=0){
+            printf("id nao pode ser 0 ou menor que 0");            
+        }
+
+        for(int f=0;f<total;f++){
+            if(pessoa[i].codigo==pessoa[f].codigo){
+                printf("codigo ja cadastrado anteriorimente");
+                repetido++;
+            }
+        }
+    } while(pessoa[i].codigo<=0 || repetido!=0);
+
+
+    //funções de cadastrado----------------------------
+}
+
+//CADASTRADO CIRAÇÃO DE FUNÇÕES=====
+
+void  cadastrarNome(int total,usuario pessoa[], char nome){
+
+    do{
+        printf("digite seu nome: ");
+        fgets(nome,50,stdin);
+        nome[strcspn(nome, "\n")] = 0;
+
+        if(strlen(nome)==0){
+            printf("nome não pode ser vazio!!");
+        }
+    }while((strlen(nome)==0));
+}
+
+void cadastrarTelefone(int total ,usuario pessoa[], char telefone){
+
+    int nada;
+    do{
+        printf("digite seu numero de telefone: ");
+        fgets(telefone,50,stdin);
+        telefone[strcspn(telefone,"\n")]=0;
+
+        if(strlen(telefone)<=10){
+            printf("numero invalido!!");
+            return;
+        }
+        else{
+            printf("numero cadastrado com suceso!, pressione a tecla enter para continuar");
+            scanf("%d",&nada);
+        }
+    }
+    
+
+    
+
+}
+
+
