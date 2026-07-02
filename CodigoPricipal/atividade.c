@@ -263,7 +263,6 @@ int main(){
     esperarEnter();
 }
 
-
 // =======================
 //  FUNÇÕES GERAIS:
 // =======================
@@ -615,10 +614,6 @@ void excluirLivro(int MAX, Biblioteca livro[MAX], int idTotal){
         printf("\nLivro não encontrado.\n");
     }
 }
-
-// =========================
-//  FUNÇÕES ALTERAÇÃO LIVRO
-// =========================
 
 // Encontra o índice do livro pelo código 
 int encontrarIndicePorCodigo(int MAX, Biblioteca livro[MAX], int idTotal, int codigo){
