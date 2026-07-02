@@ -269,7 +269,6 @@ void limpar(){
 // =========================
 
 //Alterar título
-
 void AlterarTitulo(int MAX, Biblioteca *livro[MAX],int idTotal){
         int codigo;
         int encontrado = 0;
@@ -294,33 +293,27 @@ void AlterarTitulo(int MAX, Biblioteca *livro[MAX],int idTotal){
     }
 
 //Alterar autor
-
-    void AlterarAutor(int MAX, Biblioteca *livro[MAX],int idTotal){
-        int codigo;
-        int encontrado = 0;
+ void AlterarAutor(int MAX, Biblioteca *livro[MAX],int idTotal){
+    int codigo;
+    int encontrado = 0;
         
-        printf("Digite o ID do livro que você deseja alterar o autor: ");
-        scanf("%d",&codigo);
+    printf("Digite o ID do livro que você deseja alterar o autor: ");
+    scanf("%d",&codigo);
 
-        for (int i=0;i < idTotal;i++){
-            if (livro[i]->codigo == codigo){
-                encontrado = 1;
-
-            printf("Digite o NOVO nome do autor do livro: ");
-            fgets(livro[codigo]->autor, 80 ,stdin);
-
-            // VALIDAÇÃO DE STRING 
-
-            }
+    for (int i=0;i < idTotal;i++){
+      if (livro[i]->codigo == codigo){
+        encontrado = 1;
+        printf("Digite o NOVO nome do autor do livro: ");
+        fgets(livro[codigo]->autor, 80 ,stdin);
+      }
     }
     if(!encontrado){
         printf("\nLivro não encontrado.\n");
     }
-    }
+}
 
 //Alterar categoria
-
-    void AlterarCategoria(int MAX, Biblioteca *livro[MAX],int idTotal){
+void AlterarCategoria(int MAX, Biblioteca *livro[MAX],int idTotal){
         int codigo;
         int encontrado = 0;
         int valor;
@@ -363,8 +356,30 @@ void AlterarTitulo(int MAX, Biblioteca *livro[MAX],int idTotal){
             printf("\nLivro não encontrado.\n");
         }
     }
-//Alterar Ano-
+//Alterar Ano
+void alterarAno(int MAX, Biblioteca *livro[MAX],int idTotal)
+{
+    int codigo; 
+    int valor_digitado;
 
-//Alterar Quantidade total-
+    printf("\n==== Alterar ano do livro====");
+    printf("Digite o codigo do livro que queira alterar: ");
+    scanf("%d",  &codigo);
 
-//Alterar Quantidade disponivel-
+    for (int i=0; i < idTotal; i++){
+        if (codigo == livro[i]->codigo){
+            printf("\n-- Livro encontrado! --\n");
+            break;
+        }
+        else if(i == idTotal) {
+            printf("-- Código do livro não encontrado! --");
+            return;
+        }
+    }
+
+    printf("\nAno atual cadastrado do livro: %d", livro[codigo]->ano);
+    printf("Digite o novo ano do livro: ");
+    scanf("%d", &valor_digitado);
+
+    printf("\n-- Ano do livro alterado com sucesso! --\n");
+}
