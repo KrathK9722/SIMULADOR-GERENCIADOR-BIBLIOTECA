@@ -268,8 +268,6 @@ void limpar(){
 //  FUNÇÕES ALTERAÇÃO LIVRO
 // =========================
 
-//Alterar código
-
 //Alterar título
 
 //Alterar autor
@@ -280,4 +278,93 @@ void limpar(){
 
 //Alterar Quantidade total
 
+void alterarQuantidadeTotal(int MAX, int idTotal,Biblioteca livro[MAX]){
+
+    int opcao;
+    int novo;
+
+    for(int i=0;i<idTotal;i++){
+        printf("livro %d : %s",i+1,livro[i].titulo);
+    }
+    
+        printf("\nqual livro você gostaria de alterar a quantidade total??");
+        scanf("%d",&opcao);
+
+        if(opcao < 1 || opcao > idTotal){
+        printf("Número inválido!\n");
+        return;
+        }
+       
+
+        else if(opcao>= 1 && opcao<= idTotal){
+            opcao--;
+        for(int i=0;i<idTotal;i++){
+            if(opcao==i){
+                do{
+                    printf("qual sera a nova quantidade total desse livro?");
+                    scanf("%d",&novo);
+
+                    if(novo<livro[i].quantidadeDisponivel){
+                        printf("\nnumero inválido");
+                    }
+                    if(novo==livro[i].quantidadeTotal){
+                        printf("livro ja cadastrado com essa quantidade!!");
+                    }
+                    else if(novo<0){
+                        printf("numero invalido, digite novamente");
+                    }
+                } while(novo==livro[i].quantidadeTotal || novo<0  || novo<livro[i].quantidadeDisponivel);
+                
+                livro[i].quantidadeTotal=novo;
+                printf("quantidade alterada com suceso do livro %s",livro[i].titulo);
+            }
+        }
+        
+    }
+}
+
 //Alterar Quantidade disponivel
+
+void alterarQuantidadeDisponivel(int MAX, int idTotal,Biblioteca livro[MAX]){
+
+    int opcao;
+    int novo;
+
+    for(int i=0;i<idTotal;i++){
+        printf("livro %d : %s",i+1,livro[i].titulo);
+    }
+   
+        printf("\nqual livro você gostaria de alterar a quantidade disponível??");
+        scanf("%d",&opcao);
+
+        if(opcao < 1 || opcao > idTotal){
+        printf("Número inválido!\n");
+        return;
+        }
+        
+        if(opcao>= 1 && opcao<= idTotal){
+            opcao--;
+        for(int i=0;i<idTotal;i++){
+            if(opcao==i){
+                do{
+                    printf("qual sera a nova quantidade disponivel desse livro?");
+                    scanf("%d",&novo);
+
+                    if(novo>livro[i].quantidadeTotal){
+                        printf("numero inválido");
+                    }
+                    if(novo==livro[i].quantidadeDisponivel){
+                        printf("livro ja cadastrado com essa quantidade!!");
+                    }
+                    else if(novo<0){
+                        printf("numero invalido, digite novamente");
+                    }
+                } while(novo==livro[i].quantidadeDisponivel || novo<0 || novo>livro[i].quantidadeTotal);
+                
+                livro[i].quantidadeDisponivel=novo;
+                printf("quantidade alterada com suceso do livro %s",livro[i].titulo);
+            }
+        }
+        
+    }
+}
