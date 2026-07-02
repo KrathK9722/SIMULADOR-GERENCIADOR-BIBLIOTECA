@@ -270,101 +270,101 @@ void limpar(){
 
 //Alterar título
 
+void AlterarTitulo(int MAX, Biblioteca *livro[MAX],int idTotal){
+        int codigo;
+        int encontrado = 0;
+        
+        printf("Digite o ID do livro que você deseja alterar o autor: ");
+        scanf("%d",&codigo);
+
+        for (int i=0;i < idTotal;i++){
+            if (livro[i]->codigo == codigo){
+                encontrado = 1;
+
+            printf("Digite o NOVO título do livro: ");
+            fgets(livro[codigo]->titulo, 80 ,stdin);
+
+            // VALIDAÇÃO DE STRING 
+
+            }
+    }
+    if(!encontrado){
+        printf("\nLivro não encontrado.\n");
+    }
+    }
+
 //Alterar autor
+
+    void AlterarAutor(int MAX, Biblioteca *livro[MAX],int idTotal){
+        int codigo;
+        int encontrado = 0;
+        
+        printf("Digite o ID do livro que você deseja alterar o autor: ");
+        scanf("%d",&codigo);
+
+        for (int i=0;i < idTotal;i++){
+            if (livro[i]->codigo == codigo){
+                encontrado = 1;
+
+            printf("Digite o NOVO nome do autor do livro: ");
+            fgets(livro[codigo]->autor, 80 ,stdin);
+
+            // VALIDAÇÃO DE STRING 
+
+            }
+    }
+    if(!encontrado){
+        printf("\nLivro não encontrado.\n");
+    }
+    }
 
 //Alterar categoria
 
-//Alterar Ano
+    void AlterarCategoria(int MAX, Biblioteca *livro[MAX],int idTotal){
+        int codigo;
+        int encontrado = 0;
+        int valor;
 
-//Alterar Quantidade total
+        printf("Digite o ID do livro que você deseja alterar a categoria: ");
+        scanf("%d",&codigo);
 
-void alterarQuantidadeTotal(int MAX, int idTotal,Biblioteca livro[MAX]){
+        for (int i=0;i < idTotal;i++){
+            if (livro[i]->codigo == codigo){
+                encontrado = 1;
 
-    int opcao;
-    int novo;
+                printf("\n===== CATEGORIAS =====");
+                printf("\n1 - Romance");
+                printf("\n2 - Conto");
+                printf("\n3 - Poesia / Poema");
+                printf("\n4 - Crônica");
+                printf("\n5 - Biografia e Autobiografia");
+                printf("\n6 - Memórias e Diários");
+                printf("\n7 - Jornalismo Literário");
+                printf("\n8 - Ensaio e Filosofia");
+                printf("\n9 - Teatro/Dramaturgia");
+                printf("\n10 - História e Divulgação Científica");
 
-    for(int i=0;i<idTotal;i++){
-        printf("livro %d : %s",i+1,livro[i].titulo);
-    }
-    
-        printf("\nqual livro você gostaria de alterar a quantidade total??");
-        scanf("%d",&opcao);
-
-        if(opcao < 1 || opcao > idTotal){
-        printf("Número inválido!\n");
-        return;
-        }
-       
-
-        else if(opcao>= 1 && opcao<= idTotal){
-            opcao--;
-        for(int i=0;i<idTotal;i++){
-            if(opcao==i){
                 do{
-                    printf("qual sera a nova quantidade total desse livro?");
-                    scanf("%d",&novo);
+                    printf("\n\nDigite o número que será a nova categoria do livro: ");
+                    scanf("%d",&valor);
+                    livro[codigo]->categoria=valor-1;
 
-                    if(novo<livro[i].quantidadeDisponivel){
-                        printf("\nnumero inválido");
+                    if (valor < 1 || valor > 10){
+                        printf("Categoria inválida!");
                     }
-                    if(novo==livro[i].quantidadeTotal){
-                        printf("livro ja cadastrado com essa quantidade!!");
-                    }
-                    else if(novo<0){
-                        printf("numero invalido, digite novamente");
-                    }
-                } while(novo==livro[i].quantidadeTotal || novo<0  || novo<livro[i].quantidadeDisponivel);
-                
-                livro[i].quantidadeTotal=novo;
-                printf("quantidade alterada com suceso do livro %s",livro[i].titulo);
+                }while (valor < 1 || valor > 10);
+
+                livro[i]->categoria = valor;
+
+                printf("Categoria alterada com sucesso.");  
             }
         }
-        
-    }
-}
-
-//Alterar Quantidade disponivel
-
-void alterarQuantidadeDisponivel(int MAX, int idTotal,Biblioteca livro[MAX]){
-
-    int opcao;
-    int novo;
-
-    for(int i=0;i<idTotal;i++){
-        printf("livro %d : %s",i+1,livro[i].titulo);
-    }
-   
-        printf("\nqual livro você gostaria de alterar a quantidade disponível??");
-        scanf("%d",&opcao);
-
-        if(opcao < 1 || opcao > idTotal){
-        printf("Número inválido!\n");
-        return;
+        if (!encontrado){
+            printf("\nLivro não encontrado.\n");
         }
-        
-        if(opcao>= 1 && opcao<= idTotal){
-            opcao--;
-        for(int i=0;i<idTotal;i++){
-            if(opcao==i){
-                do{
-                    printf("qual sera a nova quantidade disponivel desse livro?");
-                    scanf("%d",&novo);
-
-                    if(novo>livro[i].quantidadeTotal){
-                        printf("numero inválido");
-                    }
-                    if(novo==livro[i].quantidadeDisponivel){
-                        printf("livro ja cadastrado com essa quantidade!!");
-                    }
-                    else if(novo<0){
-                        printf("numero invalido, digite novamente");
-                    }
-                } while(novo==livro[i].quantidadeDisponivel || novo<0 || novo>livro[i].quantidadeTotal);
-                
-                livro[i].quantidadeDisponivel=novo;
-                printf("quantidade alterada com suceso do livro %s",livro[i].titulo);
-            }
-        }
-        
     }
-}
+//Alterar Ano-
+
+//Alterar Quantidade total-
+
+//Alterar Quantidade disponivel-
