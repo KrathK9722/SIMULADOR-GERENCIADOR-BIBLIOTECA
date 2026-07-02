@@ -366,5 +366,9 @@ void alterarQuantidadeDisponivel(int MAX, int idTotal,Biblioteca livro[MAX]){
             }
         }
         
+        
     }
+    
 }
+
+//ola
