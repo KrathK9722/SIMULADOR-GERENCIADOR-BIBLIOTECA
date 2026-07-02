@@ -181,6 +181,7 @@ void mostrarLivro(Biblioteca livro){
 void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
   char busca[80];
   int opcao;
+  int buscar;
 
   if(idTotal==0){
         printf("Você não tem nenhum livro cadastrado");
@@ -191,7 +192,7 @@ void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
     printf("\n1 - Buscar por título");
     printf("\n2 - Buscar pelo código");
     scanf("%d",&opcao);
-  }while(!opcao >= 1 || !opcao <=2);
+  }while(opcao < 1 || opcao >2);
   
   if(opcao == 1){
     // BUSCA POR TÍTULO
@@ -208,7 +209,7 @@ void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
     for(int i=0;i<idTotal;i++){
       if(strcmp(livro[i].titulo, busca)==0){
         printf("\n===== LIVRO ENCONTRADO =====");
-        mostrarLivro(MAX, livro[i], idTotal);
+        mostrarLivro(livro[i]);
       }
       else{
         printf("\nLIVRO NÃO ENCONTRADO");
@@ -218,12 +219,12 @@ void buscarLivro(int MAX,Biblioteca livro[MAX],int idTotal){
   // BUSCA POR ID
   else if(opcao == 2){
     printf("Digite o ID do livro que você quer buscar: ");
-    scanf("%d", busca);
+    scanf("%d", &buscar);
 
-    for(i=0; i < idTotal; i++){
+    for(int i=0; i < idTotal; i++){
         if(livro[i].codigo==buscar){
           printf("\n===== LIVRO ENCONTRADO =====");
-          mostrarLivro(MAX, livro[i], idTotal);
+          mostrarLivro(livro[i]);
         }
         else{
           printf("Opção inválida, retornando ao menu.");
@@ -267,15 +268,94 @@ void limpar(){
 //  FUNÇÕES ALTERAÇÃO LIVRO
 // =========================
 
-
-//Alterar código
-
 //Alterar título
+void AlterarTitulo(int MAX, Biblioteca *livro[MAX],int idTotal){
+        int codigo;
+        int encontrado = 0;
+        
+        printf("Digite o ID do livro que você deseja alterar o autor: ");
+        scanf("%d",&codigo);
+
+        for (int i=0;i < idTotal;i++){
+            if (livro[i]->codigo == codigo){
+                encontrado = 1;
+
+            printf("Digite o NOVO título do livro: ");
+            fgets(livro[codigo]->titulo, 80 ,stdin);
+
+            // VALIDAÇÃO DE STRING 
+
+            }
+    }
+    if(!encontrado){
+        printf("\nLivro não encontrado.\n");
+    }
+    }
 
 //Alterar autor
+ void AlterarAutor(int MAX, Biblioteca *livro[MAX],int idTotal){
+    int codigo;
+    int encontrado = 0;
+        
+    printf("Digite o ID do livro que você deseja alterar o autor: ");
+    scanf("%d",&codigo);
+
+    for (int i=0;i < idTotal;i++){
+      if (livro[i]->codigo == codigo){
+        encontrado = 1;
+        printf("Digite o NOVO nome do autor do livro: ");
+        fgets(livro[codigo]->autor, 80 ,stdin);
+      }
+    }
+    if(!encontrado){
+        printf("\nLivro não encontrado.\n");
+    }
+}
 
 //Alterar categoria
+void AlterarCategoria(int MAX, Biblioteca *livro[MAX],int idTotal){
+        int codigo;
+        int encontrado = 0;
+        int valor;
 
+        printf("Digite o ID do livro que você deseja alterar a categoria: ");
+        scanf("%d",&codigo);
+
+        for (int i=0;i < idTotal;i++){
+            if (livro[i]->codigo == codigo){
+                encontrado = 1;
+
+                printf("\n===== CATEGORIAS =====");
+                printf("\n1 - Romance");
+                printf("\n2 - Conto");
+                printf("\n3 - Poesia / Poema");
+                printf("\n4 - Crônica");
+                printf("\n5 - Biografia e Autobiografia");
+                printf("\n6 - Memórias e Diários");
+                printf("\n7 - Jornalismo Literário");
+                printf("\n8 - Ensaio e Filosofia");
+                printf("\n9 - Teatro/Dramaturgia");
+                printf("\n10 - História e Divulgação Científica");
+
+                do{
+                    printf("\n\nDigite o número que será a nova categoria do livro: ");
+                    scanf("%d",&valor);
+                    livro[codigo]->categoria=valor-1;
+
+                    if (valor < 1 || valor > 10){
+                        printf("Categoria inválida!");
+                    }
+                }while (valor < 1 || valor > 10);
+
+                livro[i]->categoria = valor;
+
+                printf("Categoria alterada com sucesso.");  
+            }
+        }
+        if (!encontrado){
+            printf("\nLivro não encontrado.\n");
+        }
+    }
 //Alterar Ano
 void alterarAno(int MAX, Biblioteca *livro[MAX],int idTotal)
 {
@@ -303,7 +383,3 @@ void alterarAno(int MAX, Biblioteca *livro[MAX],int idTotal)
 
     printf("\n-- Ano do livro alterado com sucesso! --\n");
 }
-
-//Alterar Quantidade total
-
-//Alterar Quantidade disponivel
