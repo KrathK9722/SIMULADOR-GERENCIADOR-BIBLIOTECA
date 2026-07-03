@@ -180,10 +180,14 @@ typedef struct {
     int excluido;
 }Biblioteca;
 
+typedef struct{
+    int codigo;
+    char nome[50];
+    char telefone[80];
+    char email[80];
+}Usuario;
+
 //USUARIOS
-typedef struct {
-  int 
-}
 
 
 // ========================
@@ -209,8 +213,11 @@ void alterarAno(int MAX, Biblioteca livro[MAX], int idTotal);
 void alterarQuantidadeTotal(int MAX, int idTotal, Biblioteca livro[MAX]);
 void alterarQuantidadeDisponivel(int MAX, int idTotal, Biblioteca livro[MAX]);
 
-int cadastroUsuarios(int total, usuario pessoa[]);
 
+int cadastroUsuarios(int total, Usuario pessoa[]);
+void cadastrarNome(int total,Usuario pessoa[]);
+void cadastrarTelefone(int total ,Usuario pessoa[]);
+void cadastrarEmail(int total,Usuario pessoa[]);
 
 
 // =============
@@ -844,13 +851,15 @@ int cadastroUsuarios(int total, Usuario pessoa[]){
 
     int i=total;
 
-    if(int total>=UMAX){
+    if( total>=UMAX){
         printf("Número máximo de usuarios cadastrados!");
         return total;
     }
+
+    int repetido;
   
     do{
-        int repetido=0;
+        repetido=0;
 
         printf("Digite o id do usuário: ");
         scanf("%d", & pessoa[i].codigo);
@@ -865,13 +874,20 @@ int cadastroUsuarios(int total, Usuario pessoa[]){
                 repetido++;
             }
         }
+
+        cadastrarNome(i,pessoa);
+        cadastrarTelefone(i,pessoa);
+        cadastrarEmail(i,pessoa);
+
     } while(pessoa[i].codigo<=0 || repetido!=0);
     return total++;
 }
 
 // CADASTRADO CIRAÇÃO DE FUNÇÕES
 
-void cadastrarNome(int total,Usuario pessoa[], char nome){
+void cadastrarNome(int total,Usuario pessoa[]){
+
+    char nome[50];
     do{
         printf("Digite seu nome: ");
         fgets(nome,50,stdin);
@@ -880,10 +896,16 @@ void cadastrarNome(int total,Usuario pessoa[], char nome){
         if(strlen(nome)==0){
             printf("Nome não pode ser vazio!");
         }
+
+        strcpy(pessoa[total].nome,nome);
+
     }while((strlen(nome)==0));
 }
 
-void cadastrarTelefone(int total ,Usuario pessoa[], char telefone){
+void cadastrarTelefone(int total ,Usuario pessoa[]){
+
+    char telefone[50];
+
     do{
         printf("Digite seu numero de telefone: ");
         fgets(telefone,50,stdin);
@@ -893,8 +915,39 @@ void cadastrarTelefone(int total ,Usuario pessoa[], char telefone){
             printf("Número inválido!!");
         }
         else{
+            strcpy(pessoa[total].telefone,telefone);
             printf("Número cadastrado com sucesso!");
         }
+
+        
     }while(strlen(telefone)<=10);    
+}
+
+
+void cadastrarEmail(int total,Usuario pessoa[]){
+
+    char email[80];
+
+    do{
+        printf("Digite seu Email (deve conter @.com ou @.br)");
+        fgets(email,80,stdin);
+        limparBuffer();
+        email[strcspn(email, "\n")] = 0;
+
+        if(strlen (email)==0){
+            printf("Email não pode ser vazio!!");
+        }
+
+        else if(strchr(email,'@')==NULL || (strstr(email,".com")==NULL && strstr(email,".br")==NULL)){
+        printf("\nSeu email precisa conter (@.com ou @.br)");
+
+        }
+
+        else{
+            strcpy(pessoa[total].email,email);
+        }
+
+    }while(strchr(email,'@')==NULL || (strstr(email,".com")==NULL && strstr(email,".br")==NULL));
+
 }
 
