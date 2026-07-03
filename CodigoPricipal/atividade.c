@@ -181,10 +181,13 @@ typedef struct {
 }Biblioteca;
 
 //USUARIOS
-typedef struct {
-  int 
-}
-
+typedef struct{
+    int codigo;
+    char nome[50];
+    int telefone;
+    char email[80];
+    int excluido;
+}Usuario;
 
 // ========================
 //  PROTÓTIPOS DAS FUNÇÕES
@@ -209,7 +212,7 @@ void alterarAno(int MAX, Biblioteca livro[MAX], int idTotal);
 void alterarQuantidadeTotal(int MAX, int idTotal, Biblioteca livro[MAX]);
 void alterarQuantidadeDisponivel(int MAX, int idTotal, Biblioteca livro[MAX]);
 
-int cadastroUsuarios(int total, usuario pessoa[]);
+int cadastroUsuarios(int total, Usuario pessoa[]);
 
 
 
@@ -898,3 +901,30 @@ void cadastrarTelefone(int total ,Usuario pessoa[], char telefone){
     }while(strlen(telefone)<=10);    
 }
 
+// Função para listar usuarios
+void listagemUsuario(Usuario pessoa[UMAX], int total){
+    int userAtivo = 0;
+
+    printf("======= | LISTAGEM DE USUÁRIOS | ======");
+
+    for (int i = 0; i < total; i++){
+        if (!pessoa[i].excluido){
+            mostrarUsuario(pessoa[i]);
+            userAtivo = 1;
+        }
+    }
+
+    if (!userAtivo){
+        printf("\nVocê não tem nenhum usuário cadastrado.\n");
+    }
+}
+
+// Função mostrar usuario
+void mostrarUsuario(Usuario pessoa){
+    printf("\n----------------------------------------");
+    printf("\n|Código: %d", pessoa.codigo);
+    printf("\n|Nome: %s", pessoa.nome);
+    printf("\n|Telefone: %s", pessoa.telefone);
+    printf("\n|Email: %d", pessoa.email);
+    printf("\n----------------------------------------\n");
+}
