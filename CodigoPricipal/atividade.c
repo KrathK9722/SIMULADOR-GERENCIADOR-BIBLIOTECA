@@ -160,11 +160,15 @@ Grupo:
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
+#define UMAX 50
+
 
 
 // =====================
 //  CRIAÇÃO DAS STRUCTS
 // =====================
+
+//LIVROS
 typedef struct {
     int codigo;
     char titulo[81];
@@ -174,7 +178,13 @@ typedef struct {
     int quantidadeTotal;
     int quantidadeDisponivel;
     int excluido;
-} Biblioteca;
+}Biblioteca;
+
+//USUARIOS
+typedef struct {
+  int 
+}
+
 
 // ========================
 //  PROTÓTIPOS DAS FUNÇÕES
@@ -182,12 +192,13 @@ typedef struct {
 void mostrarMenu();
 void esperarEnter();
 void limparBuffer();
-void listagem(int MAX, Biblioteca livro[MAX], int idTotal);
-void alteracao(int MAX, Biblioteca livro[MAX], int idTotal);
+void limpar();
+
+void listagemLivro(int MAX, Biblioteca livro[MAX], int idTotal);
+void alteracaoLivro(int MAX, Biblioteca livro[MAX], int idTotal);
 void buscarLivro(int MAX, Biblioteca livro[MAX], int idTotal);
 void mostrarLivro(Biblioteca livro);
-void limpar();
-void cadastro(int MAX, Biblioteca livro[MAX], int *idTotal, int *idUltimo);
+void cadastroLivro(int MAX, Biblioteca livro[MAX], int *idTotal, int *idUltimo);
 void excluirLivro(int MAX, Biblioteca livro[MAX], int idTotal);
 void listarCodigoLivro(int MAX, int idTotal, Biblioteca livro[MAX]);
 
@@ -198,6 +209,10 @@ void alterarAno(int MAX, Biblioteca livro[MAX], int idTotal);
 void alterarQuantidadeTotal(int MAX, int idTotal, Biblioteca livro[MAX]);
 void alterarQuantidadeDisponivel(int MAX, int idTotal, Biblioteca livro[MAX]);
 
+int cadastroUsuarios(int total, usuario pessoa[]);
+
+
+
 // =============
 //  FUNÇÃO MAIN
 // =============
@@ -206,18 +221,24 @@ int main(){
     SetConsoleOutputCP(65001);
 
     // Variáveis
-    int MAX, opcao = -1, idTotal = 0, idUltimo = 0;
+    int MAX, opcao = -1, livroTotal = 0, livroUltimo = 0;
 
     // Inicializando struct biblioteca
     printf("\nQuantos livros existem na biblioteca: ");
     scanf("%d", &MAX);
+   
+    // Definindo Estruturas
     limparBuffer();
     Biblioteca livro[MAX];
-    printf("\nSua biblioteca tem espaço para %d livros.\n", MAX);
+    Usuario pessoa[UMAX];
+  
+    printf("\nSua biblioteca tem espaço para %d livros.",MAX);
 
+    // Inicializar todos os espaços de livros como livres
     for (int i = 0; i < MAX; i++){
         livro[i].excluido = 1; // 1 = excluído, 0 = ocupado
     }
+  
 
     // Menu
     do{
@@ -228,27 +249,27 @@ int main(){
         switch(opcao){
             case 1: // Cadastrar livro
                 limpar();
-                cadastro(MAX, livro, &idTotal, &idUltimo);
+                cadastroLivro(MAX, livro, &livroTotal, &livroUltimo);
                 esperarEnter();
                 break;
             case 2: // Listagem dos livros
                 limpar();
-                listagem(MAX, livro, idTotal);
+                listagemLivro(MAX, livro, livroTotal);
                 esperarEnter();
                 break;
             case 3: // Buscar livro
                 limpar();
-                buscarLivro(MAX, livro, idTotal);
+                buscarLivro(MAX, livro, livroTotal);
                 esperarEnter();
                 break;
             case 4: // Alterar dados do livro
                 limpar();
-                alteracao(MAX, livro, idTotal);
+                alteracaoLivro(MAX, livro, livroTotal);
                 esperarEnter();
                 break;
             case 5: // Excluir livro
                 limpar();
-                excluirLivro(MAX, livro, idTotal);
+                excluirLivro(MAX, livro, livroTotal);
                 esperarEnter();
                 break;
             case 0: // Sair do sistema
@@ -320,7 +341,7 @@ void limpar(){
 // =======================
 
 // Cadastro do livro
-void cadastro(int MAX, Biblioteca livro[MAX], int *idTotal, int *idUltimo){
+void cadastroLivro(int MAX, Biblioteca livro[MAX], int *idTotal, int *idUltimo){
     int valor;
     int pos = -1;
 
@@ -417,7 +438,7 @@ void cadastro(int MAX, Biblioteca livro[MAX], int *idTotal, int *idUltimo){
 }
 
 // Função para listar livros
-void listagem(int MAX, Biblioteca livro[MAX], int idTotal){
+void listagemLivro(int MAX, Biblioteca livro[MAX], int idTotal){
     int algumAtivo = 0;
 
     printf("======= | LISTAGEM DE LIVROS | ======");
@@ -537,7 +558,7 @@ void buscarLivro(int MAX, Biblioteca livro[MAX], int idTotal){
 }
 
 // Função para alterar os dados do livro:
-void alteracao(int MAX, Biblioteca livro[MAX], int idTotal){
+void alteracaoLivro(int MAX, Biblioteca livro[MAX], int idTotal){
     int opcao;
     if (idTotal == 0){
         printf("Você não tem nenhum livro cadastrado.\n");
@@ -815,3 +836,65 @@ void listarCodigoLivro(int MAX, int idTotal, Biblioteca livro[MAX]){
         }
     }
 }
+
+// =======================
+//  FUNÇÕES DOS USUÁRIOS:
+// =======================
+int cadastroUsuarios(int total, Usuario pessoa[]){
+
+    int i=total;
+
+    if(int total>=UMAX){
+        printf("Número máximo de usuarios cadastrados!");
+        return total;
+    }
+  
+    do{
+        int repetido=0;
+
+        printf("Digite o id do usuário: ");
+        scanf("%d", & pessoa[i].codigo);
+
+        if(pessoa[i].codigo<=0){
+            printf("Id nao pode ser 0 ou menor que 0");            
+        }
+
+        for(int f=0;f<total;f++){
+            if(pessoa[i].codigo==pessoa[f].codigo){
+                printf("Codigo ja cadastrado anteriorimente");
+                repetido++;
+            }
+        }
+    } while(pessoa[i].codigo<=0 || repetido!=0);
+    return total++;
+}
+
+// CADASTRADO CIRAÇÃO DE FUNÇÕES
+
+void cadastrarNome(int total,Usuario pessoa[], char nome){
+    do{
+        printf("Digite seu nome: ");
+        fgets(nome,50,stdin);
+        nome[strcspn(nome, "\n")] = 0;
+
+        if(strlen(nome)==0){
+            printf("Nome não pode ser vazio!");
+        }
+    }while((strlen(nome)==0));
+}
+
+void cadastrarTelefone(int total ,Usuario pessoa[], char telefone){
+    do{
+        printf("Digite seu numero de telefone: ");
+        fgets(telefone,50,stdin);
+        telefone[strcspn(telefone,"\n")]=0;
+
+        if(strlen(telefone)<=10){
+            printf("Número inválido!!");
+        }
+        else{
+            printf("Número cadastrado com sucesso!");
+        }
+    }while(strlen(telefone)<=10);    
+}
+
