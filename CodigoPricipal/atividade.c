@@ -169,7 +169,7 @@ Grupo:
 // =====================
 
 //LIVROS
-typedef struct {
+typedef struct{
     int codigo;
     char titulo[81];
     char autor[81];
@@ -192,11 +192,12 @@ typedef struct{
 // ========================
 //  PROTÓTIPOS DAS FUNÇÕES
 // ========================
-void mostrarMenu();
 void esperarEnter();
 void limparBuffer();
 void limpar();
+void lerTexto(char destino[], int tamanho, const char rotulo[]);
 
+void menuLivros(int MAX,Biblioteca livro[MAX],int *livroTotal, int *livroUltimo );
 void listagemLivro(int MAX, Biblioteca livro[MAX], int idTotal);
 void alteracaoLivro(int MAX, Biblioteca livro[MAX], int idTotal);
 void buscarLivro(int MAX, Biblioteca livro[MAX], int idTotal);
@@ -213,6 +214,10 @@ void alterarQuantidadeTotal(int MAX, int idTotal, Biblioteca livro[MAX]);
 void alterarQuantidadeDisponivel(int MAX, int idTotal, Biblioteca livro[MAX]);
 
 int cadastroUsuarios(int total, Usuario pessoa[]);
+void mostrarUsuario(Usuario pessoa);
+void listagemUsuario(Usuario pessoa[UMAX], int total);
+void cadastrarNome(int total,Usuario pessoa[],char nome[]);
+void cadastrarTelefone(int total ,Usuario pessoa[], char telefone[]);
 
 
 
@@ -245,34 +250,33 @@ int main(){
 
     // Menu
     do{
+
         limpar();
-        mostrarMenu();
+        printf("\n============== | BIBLIOTECA | ==========");
+        printf("\n1 - Gerenciar Livros");
+        printf("\n2 - Gerenciar Usuários");
+        printf("\n3 - Emprestimos");
+        printf("\n4 - Relatórios");
+        printf("\n0 - Sair do sistema");
+        printf("\nDigite a opção: ");
         scanf("%d", &opcao);
         limparBuffer();
         switch(opcao){
             case 1: // Cadastrar livro
                 limpar();
-                cadastroLivro(MAX, livro, &livroTotal, &livroUltimo);
+                menuLivros(MAX, livro, &livroTotal, &livroUltimo);
                 esperarEnter();
                 break;
             case 2: // Listagem dos livros
                 limpar();
-                listagemLivro(MAX, livro, livroTotal);
                 esperarEnter();
                 break;
             case 3: // Buscar livro
                 limpar();
-                buscarLivro(MAX, livro, livroTotal);
                 esperarEnter();
                 break;
             case 4: // Alterar dados do livro
                 limpar();
-                alteracaoLivro(MAX, livro, livroTotal);
-                esperarEnter();
-                break;
-            case 5: // Excluir livro
-                limpar();
-                excluirLivro(MAX, livro, livroTotal);
                 esperarEnter();
                 break;
             case 0: // Sair do sistema
@@ -285,6 +289,59 @@ int main(){
     }while(opcao != 0);
     printf("\nSaindo do sistema...");
     esperarEnter();
+}
+
+// MENUS
+
+void menuLivros(int MAX,Biblioteca livro[MAX],int *livroTotal, int *livroUltimo ){
+    int opcao=-1;
+
+    do{
+        limpar();
+        printf("\n============== | GESTÃO DE LIVROS | ==========");
+        printf("\n1 - Cadastrar livro");
+        printf("\n2 - Listagem dos livros");
+        printf("\n3 - Buscar livro");
+        printf("\n4 - Alterar dados do livro");
+        printf("\n5 - Excluir livro");
+        printf("\n0 - Voltar ao menu");
+        printf("\nDigite a opção: ");
+        scanf("%d", &opcao);
+        limparBuffer();
+        switch(opcao){
+            case 1: // Cadastrar livro
+                limpar();
+                cadastroLivro(MAX, livro, livroTotal, livroUltimo);
+                esperarEnter();
+                break;
+            case 2: // Listagem dos livros
+                limpar();
+                listagemLivro(MAX, livro, *livroTotal);
+                esperarEnter();
+                break;
+            case 3: // Buscar livro
+                limpar();
+                buscarLivro(MAX, livro, *livroTotal);
+                esperarEnter();
+                break;
+            case 4: // Alterar dados do livro
+                limpar();
+                alteracaoLivro(MAX, livro, *livroTotal);
+                esperarEnter();
+                break;
+            case 5: // Excluir livro
+                limpar();
+                excluirLivro(MAX, livro, *livroTotal);
+                esperarEnter();
+                break;
+            case 0: // Sair do sistema
+                break;
+            default:
+                printf("\nOpção inválida.\n");
+                esperarEnter();
+                break;
+        }
+    }while(opcao != 0);
 }
 
 // =======================
@@ -336,7 +393,7 @@ void lerTexto(char destino[], int tamanho, const char rotulo[]){
 
 // Limpar CMD
 void limpar(){
-    printf("\e[1J\e[H"); 
+    system("cls");
 }
 
 // =======================
@@ -744,7 +801,7 @@ void alterarAno(int MAX, Biblioteca livro[MAX], int idTotal){
 
     pos = encontrarIndicePorCodigo(MAX, livro, idTotal, codigo);
     if (pos == -1){
-        printf("-- Código do livro não encontrado! --\n");
+        printf("Código do livro não encontrado!\n");
         return;
     }
 
@@ -759,7 +816,7 @@ void alterarAno(int MAX, Biblioteca livro[MAX], int idTotal){
     }while(valor_digitado <= 0);
 
     livro[pos].ano = valor_digitado;
-    printf("\n-- Ano do livro alterado com sucesso! --\n");
+    printf("\nAno do livro alterado com sucesso!\n");
 }
 
 // Alterar Quantidade total
@@ -845,36 +902,36 @@ void listarCodigoLivro(int MAX, int idTotal, Biblioteca livro[MAX]){
 // =======================
 int cadastroUsuarios(int total, Usuario pessoa[]){
 
-    int i=total;
+    int pos=total,repetido=0;
 
-    if(int total>=UMAX){
+    if(total>=UMAX){
         printf("Número máximo de usuarios cadastrados!");
         return total;
     }
   
     do{
-        int repetido=0;
+        repetido=0;
 
         printf("Digite o id do usuário: ");
-        scanf("%d", & pessoa[i].codigo);
+        scanf("%d", & pessoa[pos].codigo);
 
-        if(pessoa[i].codigo<=0){
+        if(pessoa[pos].codigo<=0){
             printf("Id nao pode ser 0 ou menor que 0");            
         }
 
         for(int f=0;f<total;f++){
-            if(pessoa[i].codigo==pessoa[f].codigo){
+            if(pessoa[pos].codigo==pessoa[f].codigo){
                 printf("Codigo ja cadastrado anteriorimente");
                 repetido++;
             }
         }
-    } while(pessoa[i].codigo<=0 || repetido!=0);
+    } while(pessoa[pos].codigo<=0 || repetido!=0);
     return total++;
 }
 
 // CADASTRADO CIRAÇÃO DE FUNÇÕES
 
-void cadastrarNome(int total,Usuario pessoa[], char nome){
+void cadastrarNome(int total,Usuario pessoa[],char nome[]){
     do{
         printf("Digite seu nome: ");
         fgets(nome,50,stdin);
@@ -886,7 +943,7 @@ void cadastrarNome(int total,Usuario pessoa[], char nome){
     }while((strlen(nome)==0));
 }
 
-void cadastrarTelefone(int total ,Usuario pessoa[], char telefone){
+void cadastrarTelefone(int total ,Usuario pessoa[], char telefone[]){
     do{
         printf("Digite seu numero de telefone: ");
         fgets(telefone,50,stdin);
@@ -924,7 +981,9 @@ void mostrarUsuario(Usuario pessoa){
     printf("\n----------------------------------------");
     printf("\n|Código: %d", pessoa.codigo);
     printf("\n|Nome: %s", pessoa.nome);
-    printf("\n|Telefone: %s", pessoa.telefone);
-    printf("\n|Email: %d", pessoa.email);
+    printf("\n|Telefone: %d", pessoa.telefone);
+    printf("\n|Email: %s", pessoa.email);
     printf("\n----------------------------------------\n");
 }
+
+// Buscar usuário 
