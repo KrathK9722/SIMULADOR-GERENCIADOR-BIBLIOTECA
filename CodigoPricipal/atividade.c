@@ -184,7 +184,7 @@ typedef struct{
 typedef struct{
     int codigo;
     char nome[81];
-    int telefone;
+    char telefone[81];
     char email[81];
     int excluido;
 }Usuario;
@@ -214,10 +214,10 @@ void alterarAno(int MAX, Biblioteca livro[MAX], int idTotal);
 void alterarQuantidadeTotal(int MAX, int idTotal, Biblioteca livro[MAX]);
 void alterarQuantidadeDisponivel(int MAX, int idTotal, Biblioteca livro[MAX]);
 
-int cadastroUsuarios(int total, Usuario pessoa[]);
-void cadastrarNome(int total,Usuario pessoa[]);
-void cadastrarTelefone(int total ,Usuario pessoa[]);
-void cadastrarEmail(int total,Usuario pessoa[]);
+int cadastroUsuarios(int total, Usuario pessoa[UMAX]);
+void cadastrarNome(int total,Usuario pessoa[UMAX]);
+void cadastrarTelefone(int total ,Usuario pessoa[UMAX]);
+void cadastrarEmail(int total,Usuario pessoa[UMAX]);
 void listagemUsuario(Usuario pessoa[UMAX], int total);
 void mostrarUsuario(Usuario pessoa);
 
@@ -240,8 +240,6 @@ int main(){
     limparBuffer();
     Biblioteca livro[MAX];
     Usuario pessoa[UMAX];
-  
-    printf("\nSua biblioteca tem espaço para %d livros.",MAX);
 
     // Inicializar todos os espaços de livros como livres
     for (int i = 0; i < MAX; i++){
@@ -251,7 +249,6 @@ int main(){
 
     // Menu
     do{
-
         limpar();
         printf("\n============== | BIBLIOTECA | ==========");
         printf("\n1 - Gerenciar Livros");
@@ -496,6 +493,7 @@ void cadastroLivro(int MAX, Biblioteca livro[MAX], int *idTotal, int *idUltimo){
     livro[pos].excluido = 0;
 
     printf("\nCadastro feito com sucesso!\n");
+    printf("\nSua biblioteca tem espaço para mais %d livros.",MAX-*idTotal);
 }
 
 // Função para listar livros
@@ -901,7 +899,7 @@ void listarCodigoLivro(int MAX, int idTotal, Biblioteca livro[MAX]){
 // =======================
 //  FUNÇÕES DOS USUÁRIOS:
 // =======================
-int cadastroUsuarios(int total, Usuario pessoa[]){
+int cadastroUsuarios(int total, Usuario pessoa[UMAX]){
 
     int pos=total,repetido=0;
 
@@ -909,8 +907,6 @@ int cadastroUsuarios(int total, Usuario pessoa[]){
         printf("Número máximo de usuarios cadastrados!");
         return total;
     }
-
-    int repetido;
   
     do{
         repetido=0;
@@ -939,7 +935,7 @@ int cadastroUsuarios(int total, Usuario pessoa[]){
 
 // CADASTRADO CIRAÇÃO DE FUNÇÕES
 
-void cadastrarNome(int total,Usuario pessoa[]){
+void cadastrarNome(int total,Usuario pessoa[UMAX]){
 
     char nome[81];
     do{
@@ -956,13 +952,13 @@ void cadastrarNome(int total,Usuario pessoa[]){
     }while((strlen(nome)==0));
 }
 
-void cadastrarTelefone(int total ,Usuario pessoa[]){
+void cadastrarTelefone(int total,Usuario pessoa[UMAX]){
 
     char telefone[81];
 
     do{
         printf("Digite seu numero de telefone: ");
-        fgets(telefone,50,stdin);
+        fgets(telefone,81,stdin);
         telefone[strcspn(telefone,"\n")]=0;
 
         if(strlen(telefone)<=10){
@@ -977,13 +973,13 @@ void cadastrarTelefone(int total ,Usuario pessoa[]){
     }while(strlen(telefone)<=10);    
 }
 
-void cadastrarEmail(int total,Usuario pessoa[]){
+void cadastrarEmail(int total,Usuario pessoa[UMAX]){
 
-    char email[80];
+    char email[81];
 
     do{
         printf("Digite seu Email (deve conter @.com ou @.br)");
-        fgets(email,80,stdin);
+        fgets(email,81,stdin);
         limparBuffer();
         email[strcspn(email, "\n")] = 0;
 
@@ -1027,7 +1023,7 @@ void mostrarUsuario(Usuario pessoa){
     printf("\n----------------------------------------");
     printf("\n|Código: %d", pessoa.codigo);
     printf("\n|Nome: %s", pessoa.nome);
-    printf("\n|Telefone: %d", pessoa.telefone);
+    printf("\n|Telefone: %s", pessoa.telefone);
     printf("\n|Email: %s", pessoa.email);
     printf("\n----------------------------------------\n");
 }
