@@ -178,6 +178,7 @@ typedef struct{
     int quantidadeTotal;
     int quantidadeDisponivel;
     int excluido;
+    int emprestados;
 }Biblioteca;
 
 //USUARIOS
@@ -187,6 +188,7 @@ typedef struct{
     char telefone[81];
     char email[81];
     int excluido;
+    int emprestado;
 }Usuario;
 
 
@@ -221,6 +223,8 @@ void cadastrarEmail(int total,Usuario pessoa[UMAX]);
 void listagemUsuario(Usuario pessoa[UMAX], int total);
 void mostrarUsuario(Usuario pessoa);
 
+void emprestarLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX);
+void devolverLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX);
 
 // =============
 //  FUNÇÃO MAIN
@@ -1069,4 +1073,195 @@ void mostrarUsuario(Usuario pessoa){
 }
 
 // Buscar usuário 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//AQUI COMEÇA O MODULO 3-EMPRESTIMOS;;
+
+
+//struct setada la em cima!!!--opatei por usar a mesma struct de livros porem adicionando a nova variavel int -emprestados e outra na struct de usuarios;
+
+void emprestarLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX){
+    int id;
+    int selecionado=-1;
+    char nome[70];
+    int emprestado;
+    int encontrado=0;
+
+   
+        printf("Por favor informar ID: ");
+        scanf("%d",&id);
+        getchar();
+        for(int i=0;i<UMAX;i++){
+            if(id==pessoa[i].codigo){
+                selecionado=i;
+                printf("\nUsuário encontrado!!");
+                break;
+            }
+            
+        }
+
+        if(selecionado==-1){
+                printf("\nUsuário não encontrado");
+                return;
+        }
+
+        printf("\nSeja Bem-vindo %s , informe o titulo do livro gostaria de pegar?",pessoa[selecionado].nome);
+        fgets(nome,70,stdin);
+
+        nome[strcspn(nome, "\n")] = 0;
+
+        if(strlen(nome)==0){
+            printf("\nNome nao pode ser vazio");
+            return;
+        }
+
+        for(int i=0;i<MAX;i++){
+
+            if(strcmp(livro[i].titulo, nome)==0){
+                encontrado=1;
+                if(livro[i].quantidadeDisponivel>0){
+                    printf("\nLivro Encontrado!!, %s quantidade disponivel(%d), quantos você pegará emprestado? ",livro[i].titulo,livro[i].quantidadeDisponivel);
+                    scanf("%d",&emprestado);
+
+                    if(emprestado<=0 || emprestado>livro[i].quantidadeDisponivel){
+                    printf("\nNumero invalido!");
+                    return;
+                    }
+
+                    livro[i].quantidadeDisponivel=livro[i].quantidadeDisponivel-emprestado;
+                    livro[i].emprestados+=emprestado;
+                    pessoa[selecionado].emprestado+=emprestado;
+
+                    printf("\nA quantidade disponível de %s atual é: %d , e %d estão emprestados",livro[i].titulo,livro[i].quantidadeDisponivel,livro[i].emprestados);
+                    break;
+                }
+                else{
+                    printf("\nLivro ja esgotado");
+                    break;
+                }
+        }         
+        } 
+
+        if(encontrado==0){
+        printf("\nLivro não encontrado");
+        }
+ 
+
+}
+
+void devolverLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX){
+    int id;
+    int selecionado=-1;
+    char nome[70];
+    int devolvidos;
+    int encontrado=0;
+    
+
+     printf("Por favor informar ID: ");
+        scanf("%d",&id);
+        getchar();
+        for(int i=0;i<UMAX;i++){
+            if(id==pessoa[i].codigo){
+                selecionado=i;
+                printf("\nUsuário encontrado!!");
+                break;
+            }
+        }
+        if(selecionado==-1){
+            printf("\nUsuário não encontrado!!");
+            return;
+        }
+
+        if(pessoa[selecionado].emprestado>=1){
+            printf("\nSeja Bem-vindo %s , informe o titulo do livro gostaria de devolver?",pessoa[selecionado].nome);
+
+            fgets(nome,70,stdin);
+
+            nome[strcspn(nome, "\n")] = 0;
+
+            if(strlen(nome)==0){
+            printf("\nNome nao pode ser vazio");
+            return;
+            }
+
+            for(int i=0;i<MAX;i++){
+
+            if(strcmp(livro[i].titulo, nome)==0){
+                encontrado=1;
+                if(livro[i].emprestados>0){
+                    printf("\nLivro Encontrado!!, %s quantidade disponivel(%d), quantos você devolverá? ",livro[i].titulo,livro[i].quantidadeDisponivel);
+                    scanf("%d",&devolvidos);
+
+                    if(devolvidos<=0 || devolvidos>livro[i].emprestados){
+                    printf("\nNumero invalido!");
+                    return;
+                    }
+                    if(devolvidos>pessoa[selecionado].emprestado){
+                        printf("\nVoce nao possui essa quantidade de livros emprestados!\n");
+                    }
+
+                    livro[i].quantidadeDisponivel=livro[i].quantidadeDisponivel+devolvidos;
+                    livro[i].emprestados-=devolvidos;
+                    pessoa[selecionado].emprestado-=devolvidos;
+
+                    printf("\nA quantidade disponível de %s atual é: %d , e %d foram devolvidos",livro[i].titulo,livro[i].quantidadeDisponivel,devolvidos);
+                    break;
+                }
+                else{
+                    printf("\nLivro sem emprestimos");
+                    break;
+                }
+        }       
+        } 
+
+         if(encontrado==0){
+                printf("\nLivro não encontrado");
+            }  
+
+        }
+
+        else{
+            printf("\nVocê não tem livros emprestados no momento!");
+        }
+
+}
+
+
+
 
