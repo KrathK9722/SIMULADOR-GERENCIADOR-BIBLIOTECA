@@ -10,3 +10,4 @@ Menu principal
    Operações: Cadastro, Listagem, Busca, Alteração e exclusão
 - Módulo 2: Gestão usuário
 - Módulo 3: Gestão de empréstimos
+- Módulo 4: Relatorios
