@@ -260,21 +260,24 @@ int main(){
         scanf("%d", &opcao);
         limparBuffer();
         switch(opcao){
-            case 1: // Cadastrar livro
+            case 1: // MEN LIVROS
                 limpar();
                 menuLivros(MAX, livro, &livroTotal, &livroUltimo);
                 esperarEnter();
                 break;
-            case 2: // Listagem dos livros
+            case 2: // MENU USUARIOS
                 limpar();
+                // FUNÇÃO AQUI
                 esperarEnter();
                 break;
-            case 3: // Buscar livro
+            case 3: // MENU EMPRESTIMOS
                 limpar();
+                // FUNÇÃO AQUI
                 esperarEnter();
                 break;
-            case 4: // Alterar dados do livro
+            case 4: // MENU RELATORIOS
                 limpar();
+                // FUNÇÃO AQUI
                 esperarEnter();
                 break;
             case 0: // Sair do sistema
@@ -341,6 +344,43 @@ void menuLivros(int MAX,Biblioteca livro[MAX],int *livroTotal, int *livroUltimo 
         }
     }while(opcao != 0);
 }
+/*
+    CRIE AS FUNÇÕES VISUAIS DE MENU E SWITCH CASE AQUI
+    EX: menuUsuarios(Usuario pessoa[UMAX], int total,)
+
+    Siga o padrão da função menuLivros.
+
+    Quando uma variável precisa ser alterada dentro de uma função,
+    ela deve ser recebida como ponteiro.
+
+    Exemplo:
+    int *livroTotal;
+
+    No main, envie a variável com &:
+    menuLivros(MAX, livro, &livroTotal, &livroUltimo);
+
+    O & envia o endereço da variável.
+
+    Dentro de uma função que já recebeu ponteiro, passe o ponteiro
+    para outra função usando apenas o nome da variável.
+
+    Exemplo:
+    cadastroLivro(MAX, livro, livroTotal, livroUltimo);
+
+    Use * apenas quando precisar acessar o valor do ponteiro.
+
+    Exemplo:
+    listagemLivro(MAX, livro, *livroTotal);
+
+    Vetores de struct são passados normalmente:
+    Biblioteca livro[MAX];
+    Usuario pessoa[UMAX];
+
+    Resumo:
+    &variavel  = envia o endereço
+    variavel   = passa o ponteiro adiante
+    *variavel  = acessa o valor do ponteiro
+*/
 
 // =======================
 //  FUNÇÕES GERAIS:
