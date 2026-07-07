@@ -284,7 +284,8 @@ void menuRelatorio(int MAX, Usuario pessoa[UMAX], Biblioteca livro[MAX],int user
         switch(opcao){
             case 1: 
                 limpar();
-                RelatorioTodos(MAX,livro,&livroTotal);
+                printf("\n=== RELATÓRIO DE TODOS OS LIVROS ===\n");
+                listagemLivro(MAX,livro,&livroTotal);
                 esperarEnter();
                 break;
             case 2: 
@@ -299,7 +300,8 @@ void menuRelatorio(int MAX, Usuario pessoa[UMAX], Biblioteca livro[MAX],int user
                 break;
             case 4: 
                 limpar();
-                RelatorioTODOSuser(pessoa,&userTotal);
+                printf("\n=== RELATÓRIO DE TODOS OS USUÁRIOS ===\n");
+                listagemUsuario(pessoa,&userTotal);
                 esperarEnter();
                 break;
             case 5: 
@@ -970,11 +972,6 @@ void devolverLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX){
     }
 }
 
-void RelatorioTodos(int MAX, Biblioteca livro[MAX], int *livroTotal){
-    printf("\n=== RELATÓRIO DE TODOS OS LIVROS ===\n");
-        listagemLivro(MAX,livro,livroTotal);
-}
-
 void RelatorioDisponiveis(int MAX, Biblioteca livro[MAX], int *livroTotal){
 
     int encontrou=0;
@@ -987,7 +984,7 @@ void RelatorioDisponiveis(int MAX, Biblioteca livro[MAX], int *livroTotal){
         }
     }
     if(!encontrou){
-        printf("\nNenhum livro disponível.\n");
+        printf("\n|Nenhum livro disponível.\n");
     }
 }
 
@@ -1007,11 +1004,6 @@ void RelatorioEmprestados(int MAX, Biblioteca livro[MAX], int *livroTotal){
     }
 }
 
-void RelatorioTODOSuser(Usuario pessoa[UMAX],int *total){
-    printf("\n=== RELATÓRIO DE TODOS OS USUÁRIOS ===\n");
-        listagemUsuario(pessoa,*total);
-}
-
 void RelatorioEprestadosUser(Usuario pessoa[UMAX],int *total){
 
     int encontrou=0;
@@ -1024,7 +1016,7 @@ void RelatorioEprestadosUser(Usuario pessoa[UMAX],int *total){
         }
     }
     if(!encontrou){
-        printf("\nNenhum usuário disponível.\n");
+        printf("\n|Nenhum usuário disponível.\n");
     }
 }
 
@@ -1037,7 +1029,7 @@ void RelatorioQuantidadeTotal(int MAX, Biblioteca livro[MAX], int *livroTotal){
         }    
     }
     printf("\n=== RELATÓRIO DA QUANTIDADE TOTAL DE LIVROS ===\n");
-    printf("\nQUANTIDADE TOTAL DE LIVROS:  %d | ",contador);
+    printf("\n|Quantidade total de livros:  %d | ",contador);
 }
 
 void RelatorioMaisEmprestado(int MAX, Biblioteca livro[MAX], int *livroTotal){
@@ -1053,10 +1045,10 @@ void RelatorioMaisEmprestado(int MAX, Biblioteca livro[MAX], int *livroTotal){
     printf("\n=== RELATÓRIO DO LIVRO MAIS EMPRESTADO ===\n");
 
     if(maiorIndice==-1){
-        printf("\nnenhum livro foi emeprestado ainda");
+        printf("\n|Nenhum livro foi emprestado ainda");
         return;
     }
-    printf("\n==MAIOR QUANTIDADE DE EMPRESTIMOS: %d DO LIVRO:",maior);
+    printf("\n|Livro com maior quantidade de emprestimos ativos:",maior);
     mostrarLivro(livro[maiorIndice]);
     
 }
