@@ -94,6 +94,8 @@ void listarCodigoUsuario(int *total, Usuario pessoa[UMAX]);
 
 void emprestarLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX);
 void devolverLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX);
+
+void menuRelatorio(int MAX, Usuario pessoa[UMAX], Biblioteca livro[MAX],int userTotal, int livroTotal);
 // =============
 //  FUNÇÃO MAIN
 // =============
@@ -256,6 +258,70 @@ void menuUsuario(Usuario pessoa[UMAX], int *total){
         }
     }while(opcao != 0);
 }
+void menuRelatorio(int MAX, Usuario pessoa[UMAX], Biblioteca livro[MAX],int userTotal, int livroTotal){
+    int opcao=-1;
+    do{
+        limpar();
+        printf("\n============== | RELATÓRIOS | ==========");
+        printf("\n|1 - Todos os livros ");
+        printf("\n|2 - Livros disponíveis");
+        printf("\n|3 - Livros emprestados");
+        printf("\n|4 - Usuários cadastrados");
+        printf("\n|5 - Usuários com empréstimos");
+        printf("\n|6 - Quantidade total de livros");
+        printf("\n|7 - Livro mais emprestado");
+        printf("\n|0 - Voltar ao menu");
+        printf("\n|Digite a opção: ");
+        scanf("%d", &opcao);
+        limparBuffer();
+        switch(opcao){
+            case 1: 
+                limpar();
+                
+                esperarEnter();
+                break;
+            case 2: 
+                limpar();
+                
+                esperarEnter();
+                break;
+            case 3: 
+                limpar();
+
+                esperarEnter();
+                break;
+            case 4: 
+                limpar();
+
+                esperarEnter();
+                break;
+            case 5: 
+                limpar();
+                
+                esperarEnter();
+                break;
+
+            case 6:
+                limpar();
+
+                esperarEnter();
+                break;
+
+            case 7:
+                limpar();
+
+                esperarEnter();
+                break;
+
+            case 0: // Sair do sistema
+                break;
+            default:
+                printf("\n|Opção inválida.\n");
+                esperarEnter();
+                break;
+        }
+    }while(opcao != 0);
+} 
 // =======================
 //  FUNÇÕES GERAIS:
 // =======================
@@ -894,4 +960,10 @@ void devolverLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX){
     else{
          printf("\n|Você não tem livros emprestados no momento!");
     }
+}
+
+
+void RelatorioTodos(){
+     printf("\n=== RELATORIO DE TODOS OS LIVROS ===\n");
+     listagemLivro();
 }
