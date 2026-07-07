@@ -6,6 +6,11 @@ Grupo:
 - Arthur Ferreira
 - Arthur Deivid
 - Lucas Goulart
+
+ALTERAR OPÇÃO DE ESCOLHER QUANTOS LIVROS QUER EMPRESTADO
+FINALIZAR MENU EMPRESTIMO
+FINALIZAR MENU RELATORIO
+
 */
 // ============================
 //  IMPORTAÇÃO DAS BIBLIOTECAS
@@ -245,6 +250,34 @@ void menuUsuario(Usuario pessoa[UMAX], int *total){
             case 5: // Excluir usuario
                 limpar();
                 excluirUsuario(total, pessoa);
+                esperarEnter();
+                break;
+            case 0: // Sair do sistema
+                break;
+            default:
+                printf("\n|Opção inválida.\n");
+                esperarEnter();
+                break;
+        }
+    }while(opcao != 0);
+}
+void menuEmprestimo(int MAX, Biblioteca livro[MAX],Usuario pessoa[UMAX], int livroTotal, int userTotal){
+    int opcao=-1;
+    do{
+        limpar();
+        printf("\n============== | EMPRESTIMO DE LIVROS | ==========");
+        printf("\n|1 - Fazer emprestimo");
+        printf("\n|2 - Devolver livro");
+        printf("\n|Digite a opção: ");
+        scanf("%d", &opcao);
+        limparBuffer();
+        switch(opcao){
+            case 1: // Emprestimo
+                limpar();
+                esperarEnter();
+                break;
+            case 2: // Devolução
+                limpar();
                 esperarEnter();
                 break;
             case 0: // Sair do sistema
