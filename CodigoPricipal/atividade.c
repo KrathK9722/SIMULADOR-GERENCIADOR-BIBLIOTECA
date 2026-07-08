@@ -96,6 +96,8 @@ void mostrarUsuario(Usuario pessoa);
 void excluirUsuario(int *total, Usuario pessoa[UMAX]);
 int encontrarCodigoUsuario(Usuario pessoa[UMAX], int *total, int codigo);
 void listarCodigoUsuario(int *total, Usuario pessoa[UMAX]);
+void buscarUsuario(Usuario pessoa[UMAX], int *total);
+void alteracaoUsuario(Usuario pessoa, int *total);
 
 void menuEmprestimo(int MAX, Biblioteca livro[MAX],Usuario pessoa[UMAX], int *userTotal);
 void emprestarLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX,int *userTotal);
@@ -160,7 +162,7 @@ int main(){
                 break;
             case 4: // MENU RELATORIOS
                 limpar();
-                // FUNÇÃO AQUI
+                menuRelatorio(MAX, pessoa, livro, &usuarioTotal, &livroTotal);
                 esperarEnter();
                 break;
             case 0: // Sair do sistema
@@ -252,10 +254,12 @@ void menuUsuario(Usuario pessoa[UMAX], int *total){
                 break;
             case 3: // Buscar usuario
                 limpar();
+                buscarUsuario(pessoa, total);
                 esperarEnter();
                 break;
             case 4: // Alterar dados do usuario
                 limpar();
+                alteracaoUsuario();
                 esperarEnter();
                 break;
             case 5: // Excluir usuario
@@ -280,6 +284,7 @@ void menuEmprestimo(int MAX, Biblioteca livro[MAX],Usuario pessoa[UMAX], int *us
         printf("\n============== | EMPRESTIMO DE LIVROS | ==========");
         printf("\n|1 - Fazer emprestimo");
         printf("\n|2 - Devolver livro");
+        printf("\n|0 - Voltar");
         printf("\n|Digite a opção: ");
         scanf("%d", &opcao);
         limparBuffer();
@@ -340,7 +345,7 @@ void menuRelatorio(int MAX, Usuario pessoa[UMAX], Biblioteca livro[MAX],int user
             case 4: 
                 limpar();
                 printf("\n=== RELATÓRIO DE TODOS OS USUÁRIOS ===\n");
-                listagemUsuario(pessoa,&userTotal);
+                listagemUsuario(pessoa);
                 esperarEnter();
                 break;
             case 5: 
@@ -811,6 +816,7 @@ void cadastrarTelefone(int total,Usuario pessoa[UMAX]){
         telefone[strcspn(telefone,"\n")]=0;
         if(strlen(telefone)<=10){
             printf("\n|Número inválido!!");
+            printf("\n|Use um telefone válido DD XXXX-XXXX");
         }
         else{
             strcpy(pessoa[total].telefone,telefone);
@@ -822,7 +828,7 @@ void cadastrarEmail(int total,Usuario pessoa[UMAX]){
     char email[81];
     limparBuffer();
     do{
-        printf("\n|Digite seu Email (deve conter @.com ou @.br)");
+        printf("\n|Digite seu Email (deve conter @.com ou @.br): ");
         fgets(email,81,stdin);
         email[strcspn(email, "\n")] = 0;
         if(strlen (email)==0){
@@ -893,13 +899,68 @@ int encontrarCodigoUsuario(Usuario pessoa[UMAX], int *total, int codigo){
     }
     return -1;
 }
+void buscarUsuario(Usuario pessoa[UMAX], int *total){
+    char busca[81];
+    int opcao, codigo, encontrado=0, pos;
+    if (*total == 0){
+        printf("\n|Você não tem nenhum usuário cadastrado.\n");
+        return;
+    }
+    do{
+            listarCodigoUsuario(total, pessoa);
+            printf("\n|Digite o código do usuário que você quer buscar: ");
+            scanf("%d", &codigo);
+            pos = encontrarCodigoUsuario(pessoa, total, codigo);
+            if (pos >= 0){encontrado = 1;}
+            break;
+    }while(opcao < 1 || opcao > 2);
+    if (encontrado){
+        printf("======= | USUÁRIO ENCONTRADO | =======");
+        mostrarUsuario(pessoa[pos]);
+    }
+    else{
+        printf("\n|Usuário não encontrado.\n");
+    }
+}
+void alteracaoUsuario(Usuario pessoa, int *total){
+    int opcao;
+    if (*total == 0){
+        printf("\n|Você não tem nenhum livro cadastrado.\n");
+        return;
+    }
+    do{
+        printf("======= ALTERAÇÃO DE DADOS =======");
+        printf("\n|1 - Nome");
+        printf("\n|2 - Telefone");
+        printf("\n|3 - Email");
+        printf("\n|0 - Retornar ao menu inicial.");
+        printf("\n|Opcao: ");
+        scanf("%d", &opcao);
+        limparBuffer();
+        switch (opcao){
+            case 1: limpar(); //alterarEmail
+            esperarEnter(); break;
+            case 2: limpar(); //alterarTelefone
+            esperarEnter(); break;
+            case 3: limpar(); //alterarEmail; 
+            esperarEnter(); break;
+            case 0: break;
+            default: printf("\n|Opção inválida.\n"); break;
+        }
+    }while(opcao != 0);
+    printf("\n|Retornando ao menu inicial...\n");
+}
+//AlterarNome
+//AlterarTelefone
+//AlterarEmail
+
 // ==============
 //  EMPRESTIMOS:
 // ==============
 void emprestarLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX, int *userTotal){
     int id, selecionado=-1, encontrado=0;
     char nome[70];
-    if (userTotal == 0){
+    if (*userTotal == 0){
         printf("|Nenhum usuário cadastrado");
         return;
     }
@@ -936,7 +997,7 @@ void emprestarLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX, int *user
                 livro[i].quantidadeDisponivel=livro[i].quantidadeDisponivel-1;
                 livro[i].emprestados+=1;
                 pessoa[selecionado].emprestado+=1;
-                printf("\n|A quantidade disponível atual do livro %s é agora %d.",livro[i].titulo,livro[i].quantidadeDisponivel);
+                printf("\n|Você pegou um livro emprestado. A quantidade disponível atual do livro %s agora é %d.",livro[i].titulo,livro[i].quantidadeDisponivel);
                 break;
             }
             else{
@@ -961,7 +1022,7 @@ void devolverLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX, int *userT
         printf("|Não existe nenhum livro emprestado.");
         return;
     }
-    else if (userTotal == 0){
+    else if (*userTotal == 0){
         printf("|Nenhum usuário cadastrado");
         return;
     }
@@ -996,6 +1057,7 @@ void devolverLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX, int *userT
                 encontrado=1;
                 if(livro[i].emprestados>0){
                     printf("\n|Livro Encontrado: %s  Quantidade emprestada total desse livro é %d, quantos você devolverá? ",livro[i].titulo,livro[i].emprestados);
+                    getchar();
                     scanf("%d",&devolvidos);
                     if(devolvidos<=0 || devolvidos>livro[i].emprestados){
                         printf("\n|Número invalido!");
@@ -1025,7 +1087,9 @@ void devolverLivros(Biblioteca livro[],Usuario pessoa[UMAX], int MAX, int *userT
          printf("\n|Você não tem livros emprestados no momento!");
     }
 }
-
+// =============
+//  RELATÓRIOS
+// ============
 void RelatorioDisponiveis(int MAX, Biblioteca livro[MAX], int *livroTotal){
 
     int encontrou=0;
@@ -1041,7 +1105,6 @@ void RelatorioDisponiveis(int MAX, Biblioteca livro[MAX], int *livroTotal){
         printf("\n|Nenhum livro disponível.\n");
     }
 }
-
 void RelatorioEmprestados(int MAX, Biblioteca livro[MAX], int *livroTotal){
 
     int encontrou=0;
@@ -1057,7 +1120,6 @@ void RelatorioEmprestados(int MAX, Biblioteca livro[MAX], int *livroTotal){
         printf("\nNenhum livro disponível.\n");
     }
 }
-
 void RelatorioEprestadosUser(Usuario pessoa[UMAX],int *total){
 
     int encontrou=0;
@@ -1073,7 +1135,6 @@ void RelatorioEprestadosUser(Usuario pessoa[UMAX],int *total){
         printf("\n|Nenhum usuário disponível.\n");
     }
 }
-
 void RelatorioQuantidadeTotal(int MAX, Biblioteca livro[MAX], int *livroTotal){
     int contador=0;
 
@@ -1085,7 +1146,6 @@ void RelatorioQuantidadeTotal(int MAX, Biblioteca livro[MAX], int *livroTotal){
     printf("\n=== RELATÓRIO DA QUANTIDADE TOTAL DE LIVROS ===\n");
     printf("\n|Quantidade total de livros:  %d | ",contador);
 }
-
 void RelatorioMaisEmprestado(int MAX, Biblioteca livro[MAX], int *livroTotal){
     int maior=0;
     int maiorIndice=-1;
