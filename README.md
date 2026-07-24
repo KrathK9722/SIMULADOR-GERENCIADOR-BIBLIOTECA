@@ -14,3 +14,5 @@ Menu principal
 
 
 CÓDIGO FINALIZADO
+
+PLANEJADO: Fazer um sistema com permanencia dos dados.
