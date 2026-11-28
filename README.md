@@ -1,18 +1,37 @@
-AtividadeEmGrupo
+# Sistema de Gestão de Biblioteca (C)
 
-29/06, 30/06, 02/07, 06/07 e 07/07
+Sistema em console para controlar o acervo, os usuários e os empréstimos de uma biblioteca, feito em grupo no curso Técnico em Desenvolvimento de Sistemas do SENAI.
 
-Sistema de gestão de biblioteca
+**Equipe de 4 pessoas** · cerca de 1.200 linhas · **fui responsável por 70 dos 88 commits** e organizei o trabalho do time no GitHub com branches por funcionalidade, pull requests e merges.
 
-Menu principal
-- Módulo 1: Gestão de livros
-   Cadastros de livros com: Código, Título, Autor, Categoria, Ano, Quantidade total, Quantidade disponível
-   Operações: Cadastro, Listagem, Busca, Alteração e exclusão
-- Módulo 2: Gestão usuário
-- Módulo 3: Gestão de empréstimos
-- Módulo 4: Relatorios
+## Módulos
 
+| Módulo | O que faz |
+| --- | --- |
+| Livros | Cadastro com código, título, autor, categoria, ano, quantidade total e disponível. Listagem, busca, alteração campo a campo e exclusão |
+| Usuários | Cadastro com nome, telefone e e-mail. Listagem, busca, alteração e exclusão |
+| Empréstimos | Empréstimo e devolução, atualizando a quantidade disponível do livro e o livro emprestado ao usuário |
+| Relatórios | Livros disponíveis e livros emprestados |
 
-CÓDIGO FINALIZADO
+Os dados ficam em vetores de structs. A exclusão marca a posição como livre, e ela é reaproveitada no próximo cadastro.
 
-PLANEJADO: Fazer um sistema com permanencia dos dados.
+## Como rodar
+
+```sh
+gcc CodigoPricipal/atividade.c -o biblioteca
+./biblioteca
+```
+
+O programa foi feito para o terminal do Windows.
+
+## Próximo passo
+
+Salvar os dados em arquivo, para que não se percam ao fechar o programa.
+
+## Tecnologias
+
+C, Git e GitHub Desktop (trabalho em equipe com branches e pull requests).
+
+---
+
+Arthur Henrique Kochan · [GitHub](https://github.com/KrathK9722)
