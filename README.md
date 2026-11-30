@@ -2,7 +2,7 @@
 
 Sistema em console para controlar o acervo, os usuários e os empréstimos de uma biblioteca, feito em grupo no curso Técnico em Desenvolvimento de Sistemas do SENAI.
 
-**Equipe de 4 pessoas** · cerca de 1.200 linhas · **fui responsável por 70 dos 88 commits** e organizei o trabalho do time no GitHub com branches por funcionalidade, pull requests e merges.
+**Equipe de 4 pessoas** · cerca de 1.200 linhas · **88 commits** organização do trabalho do time no GitHub com branches por funcionalidade, pull requests e merges.
 
 ## Módulos
 
@@ -35,3 +35,6 @@ C, Git e GitHub Desktop (trabalho em equipe com branches e pull requests).
 ---
 
 Arthur Henrique Kochan · [GitHub](https://github.com/KrathK9722)
+Goulart Colaborador
+Arthur Rezini Colaborador
+Arthur Ferreira Colaborador
