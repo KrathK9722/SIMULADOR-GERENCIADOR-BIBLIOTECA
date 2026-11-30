@@ -42,3 +42,7 @@ Arthur Rezini Colaborador
 
 Arthur Ferreira Colaborador
 
+
+
+** QUADRO DE COLABORAÇÃO NO DESENVOLVIMENTO DO PROJETO
+<img width="916" height="477" alt="image" src="https://github.com/user-attachments/assets/228e4228-a2d4-41e7-a419-736c5bd973b6" />
