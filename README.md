@@ -36,14 +36,16 @@ C, Git e GitHub Desktop (trabalho em equipe com branches e pull requests).
 
 Arthur Henrique Kochan · [GitHub](https://github.com/KrathK9722)
 
-Lucas Goulart Colaborador
+Lucas Goulart Colaborador · [GitHub](https://github.com/KrathK9722)
 
-Arthur Rezini Colaborador
+Arthur Rezini Colaborador · [GitHub](https://github.com/KrathK9722)
 
-Arthur Ferreira Colaborador
+Arthur Ferreira Colaborador · [GitHub](https://github.com/KrathK9722)
 
 
 
+
+---
 
 
 **QUADRO DE COLABORAÇÃO NO DESENVOLVIMENTO DO PROJETO**
