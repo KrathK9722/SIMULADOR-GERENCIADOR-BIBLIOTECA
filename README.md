@@ -38,7 +38,7 @@ Arthur Henrique Kochan · [GitHub](https://github.com/KrathK9722)
 
 Lucas Goulart Colaborador · [GitHub](https://github.com/lucasgoulart-webdev)
 
-Arthur Rezini Colaborador · [GitHub](https://github.com/KrathK9722)
+Arthur Rezini Colaborador · [GitHub](https://github.com/adrzz144)
 
 Arthur Ferreira Colaborador · [GitHub](https://github.com/KrathK9722)
 
